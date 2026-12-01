@@ -40,6 +40,6 @@ class Overworld {
   //Member Method
   void display() {
     image(tileImage, x, y);
-    text(tileID, x+10, y+10);
+   // text(tileID, x+10, y+10);
   }
 }
