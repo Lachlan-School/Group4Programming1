@@ -2,7 +2,7 @@
 
 class MonsterEncounter {
   String creatureType, textBox;
-  int health, expValue, goldValue;
+  int health, expValue, goldValue, damageValue;
   float creatureIndex;
   PImage  creatureImage, background;
   
@@ -22,6 +22,7 @@ class MonsterEncounter {
         expValue = 200;
         runBlock =  50;
         goldValue = 50;
+        damageValue = 20;
         textBox = "You encountered a " + creatureType + "!";
         decideMonster = false;
       } else if (creatureIndex <= 18) {
@@ -30,6 +31,7 @@ class MonsterEncounter {
         expValue = 150;
         runBlock =  40;
         goldValue = 30;
+        damageValue = 15;
         textBox = "You encountered a " + creatureType + "!";
         decideMonster = false;
       } else if (creatureIndex <= 45.8) {
@@ -37,6 +39,7 @@ class MonsterEncounter {
         health = 125;
         expValue = 150;
         goldValue = 10;
+        damageValue = 10;
         textBox = "You encountered a " + creatureType + "!";
         decideMonster = false;
         runBlock =  30;
@@ -46,6 +49,7 @@ class MonsterEncounter {
         expValue = 50;
         runBlock =  20;
         goldValue = 5;
+        damageValue = 5;
         textBox = "You encountered a " + creatureType + "!";
         decideMonster = false;
       } else {
@@ -54,6 +58,7 @@ class MonsterEncounter {
         expValue = 25;
         runBlock =  10;
         goldValue = 2;
+        damageValue = 2;
         textBox = "You encountered a " + creatureType + "!";
         decideMonster = false;
       }
@@ -100,5 +105,10 @@ class MonsterEncounter {
     }
   }
   void monsterTurn() {
+    hp -= damageValue;
+    textBox = "The " + creatureType + " dealt " + damageValue + " damage to you.";
+    if (hp <= 0) {
+      textBox = "You Died. Score :" + currentXP;
+    }
   }
 }
