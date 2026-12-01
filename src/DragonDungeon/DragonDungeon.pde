@@ -96,6 +96,11 @@ void mouseReleased() {
     monster.run();
   }
 }
+void mousePressed() {
+  if (inBattle == false && showShop == true) {
+    shopkeeper.checkClick();
+  }
+}
 
 void keyPressed() {
   if (key == 'w' || key == 'W') up = true;
