@@ -1,45 +1,114 @@
-//Lachlan Wayment
+// Lachlan Wayment
 
-class Overworld {
-  //Member Variables
-  int x, y, tileID, tileForm;
-  PImage tileImage;
-  String[] tileType = new String[18];
-  void loadTiles() {
-    tileType[0] = "Grass01";
-    tileType[1] = "Grass02";
-    tileType[2] = "Trees01";
-    tileType[3] = "Trees02";    
-    tileType[4] = "Brick01";
-    tileType[5] = "Brick02";
-    tileType[7] = "Mountains01";
-    tileType[6] = "Mountains02";
-    tileType[8] = "Water01";
-    tileType[9] = "Water02";
-    tileType[10] = "BeachN01";
-    tileType[11] = "BeachN02";
-    tileType[12] = "BeachE01";
-    tileType[13] = "BeachE02";
-    tileType[14] = "BeachS01";
-    tileType[15] = "BeachS02";
-    tileType[16] = "BeachW01";
-    tileType[17] = "BeachW02";
+class MonsterEncounter {
+  String creatureType, textBox;
+  int health, expValue, goldValue, damageValue;
+  float creatureIndex;
+  PImage  creatureImage, background;
+  
+
+  MonsterEncounter() {
+
+
+    background = loadImage("background.png");
   }
-  {
-    loadTiles();
-  }
-  //Constructor
-  Overworld(int x, int y, int tileID, int tileForm) {
-    this.x = x;
-    this.y = y;
-    this.tileID = tileID;
-    this.tileForm = tileForm;
-    tileImage=loadImage(tileType[tileForm] + ".png");
-    // tileImage=loadImage("Grass01" + ".png");
-  }
-  //Member Method
+
   void display() {
-    image(tileImage, x, y);
-   // text(tileID, x+10, y+10);
+    if (decideMonster == true) {
+      creatureIndex = random(1, 100);
+      if (creatureIndex <= 4) {
+        creatureType = "MysteriousFae";
+        health = 200;
+        expValue = 200;
+        runBlock =  50;
+        goldValue = 50;
+        damageValue = 20;
+        textBox = "You encountered a " + creatureType + "!";
+        decideMonster = false;
+      } else if (creatureIndex <= 18) {
+        creatureType = "DemonicSprite";
+        health = 150;
+        expValue = 150;
+        runBlock =  40;
+        goldValue = 30;
+        damageValue = 15;
+        textBox = "You encountered a " + creatureType + "!";
+        decideMonster = false;
+      } else if (creatureIndex <= 45.8) {
+        creatureType = "Gryphon";
+        health = 125;
+        expValue = 150;
+        goldValue = 10;
+        damageValue = 10;
+        textBox = "You encountered a " + creatureType + "!";
+        decideMonster = false;
+        runBlock =  30;
+      } else if (creatureIndex <= 73.9) {
+        creatureType = "RedSlime";
+        health = 50;
+        expValue = 50;
+        runBlock =  20;
+        goldValue = 5;
+        damageValue = 5;
+        textBox = "You encountered a " + creatureType + "!";
+        decideMonster = false;
+      } else {
+        creatureType = "BlueSlime";
+        health = 25;
+        expValue = 25;
+        runBlock =  10;
+        goldValue = 2;
+        damageValue = 2;
+        textBox = "You encountered a " + creatureType + "!";
+        decideMonster = false;
+      }
+    }
+    battle();
+
+    creatureImage = loadImage(creatureType + ".png");
+    image(creatureImage, 464, 352);
+  }
+  void battle() {
+    image(background, 137, 137, width*2/3, height*2/3);
+    fill(255);
+    strokeWeight(5);
+    rect(139, 416, 676, 64);
+    textSize(25);
+    strokeWeight(20);
+    fill(0);    
+    text(textBox, 152, 464);
+  }
+  void attack() {
+    damageModifier = int(random(1,2.9999999));
+    health-=damage + damageModifier;
+    damageDealt = damage + damageModifier;
+    textBox = "You dealt " + damage + " damage to the " +creatureType + "!";
+    if (health <= 0) {
+      currentXP += expValue;
+      goldCount += goldValue;
+      fill(255);
+      textBox = "You defeated a "+creatureType + "! You gain "+goldValue+ " gold! You gain "+expValue + " EXP!";
+      doDelay = true;
+    } else {
+      monsterTurn();
+    }
+  }
+  void item() {
+  }
+  void run() {
+    runValue = random(1, 100);
+    runChance = 50+agi-runBlock;
+    if (runValue < runChance) {
+      inBattle = false;
+    } else {
+      monsterTurn();
+    }
+  }
+  void monsterTurn() {
+    hp -= damageValue;
+    textBox = "The " + creatureType + " dealt " + damageValue + " damage to you.";
+    if (hp <= 0) {
+      textBox = "You Died. Score :" + currentXP;
+    }
   }
 }
