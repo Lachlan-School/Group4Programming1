@@ -5,7 +5,7 @@ class MonsterEncounter {
   int health, expValue, goldValue, damageValue;
   float creatureIndex;
   PImage  creatureImage, background;
-  
+
 
   MonsterEncounter() {
 
@@ -75,11 +75,11 @@ class MonsterEncounter {
     rect(139, 416, 676, 64);
     textSize(25);
     strokeWeight(20);
-    fill(0);    
+    fill(0);
     text(textBox, 152, 464);
   }
   void attack() {
-    damageModifier = int(random(1,2.9999999));
+    damageModifier = int(random(1, 2.9999999));
     health-=damage + damageModifier;
     damageDealt = damage + damageModifier;
     textBox = "You dealt " + damage + " damage to the " +creatureType + "!";
