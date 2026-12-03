@@ -3,6 +3,7 @@ String weaponEquipped, armorEquipped;
 int tileX, tileY, currentTile, str, agi, hp, hpMax, damage, defense, tileCheck, onTile, rightTile, leftTile, upTile, downTile, potionCount, goldCount, holdRandom, damageModifier, damageDealt;
 boolean up, down, left, right, inBattle, decideMonster, mouseOverATK, mouseOverITEM, mouseOverRUN, showShop;
 PImage attackButton, itemButton, runButton, shopkeeperSpriteOverworld;
+char currentScreen = 'c';
 int currentXP = 0;
 int nextLevelXP = 100;
 int currentLevel = 1;
@@ -58,40 +59,44 @@ void setup() {
     }
   }
 }
-
 void draw() {
   background(#34CE3D);
   presser.buttonChange();
-
-  for (int i = 0; i<tiles.length; i++) {
-    tiles[i].display();
-  }
-  image(shopkeeperSpriteOverworld, 32, 32);
+  //This code comes partially from the assignment "Bring your project to life.
   drawOverworld();
-
-  up = false;
-  down = false;
-  left = false;
-  right = false;
+  if (currentScreen == 'c') {   
+    characterMove();
+  } else if (currentScreen == 'b' ) {
+    //Lachlan was responsible for drawBattle and most of the entry method, including the 
+    drawBattle();
+  } else if (currentScreen == 's' ) {
+    drawShop();
+  }
   if (doDelay == true) {
     delay(1000);
     doDelay = false;
   }
 }
+void drawBattle() {
+  monster.display();
+  presser.display();
+  presser.mouseOver(mouseX, mouseY);
+}
 void drawOverworld() {
-  if (inBattle == false) {
-    if (showShop == false) {
-      Player.display(up, down, left, right);
-    } else {
-      // Freeze movement while shop is open
-      Player.display(false, false, false, false);
-      shopkeeper.display();
-    }
-  } else {
-    monster.display();
-    presser.display();
-    presser.mouseOver(mouseX, mouseY);
+  for (int i = 0; i<tiles.length; i++) {
+    tiles[i].display();
   }
+  image(shopkeeperSpriteOverworld, 32, 32);
+}
+void drawShop() {
+  shopkeeper.display();
+}
+void characterMove () {
+  Player.display(up, down, left, right);
+  up = false;
+  down = false;
+  left = false;
+  right = false;
 }
 void mouseReleased() {
   if (mouseOverATK == true) {
