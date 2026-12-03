@@ -2,7 +2,7 @@ float x, y, runValue, runChance, runBlock;
 String weaponEquipped, armorEquipped;
 int tileX, tileY, currentTile, str, agi, hp, hpMax, damage, defense, tileCheck, onTile, rightTile, leftTile, upTile, downTile, potionCount, goldCount, holdRandom, damageModifier, damageDealt;
 boolean up, down, left, right, inBattle, decideMonster, mouseOverATK, mouseOverITEM, mouseOverRUN, showShop;
-PImage attackButton, itemButton, runButton;
+PImage attackButton, itemButton, runButton, shopkeeperSpriteOverworld;
 int currentXP = 0;
 int nextLevelXP = 100;
 int currentLevel = 1;
@@ -21,7 +21,7 @@ void setup() {
   background(#34CE3D);
   inBattle = false;
   showShop = false;
-
+  shopkeeperSpriteOverworld = loadImage("shopkeeperSpriteOverworld.png");
   //Setup the classes from other tabs, with a for loop to make all 736 of the tiles.
   Player = new Character();
   presser = new button();
@@ -39,7 +39,9 @@ void setup() {
     tileY = int(tileY);
     tileY *= 32;
     tileCheck = i-tileY;
-    if (tileCheck == 0 || tileCheck == 31 || tileY == 0 || tileY == 704) {
+    if (i == 33) {
+      tiles[i] = new Overworld(tileX, tileY, i, 5);
+    } else if (tileCheck == 0 || tileCheck == 31 || tileY == 0 || tileY == 704) {
       //holdRandom = 1;
       //int(random(1, 2.99999999999));
       tiles[i] = new Overworld(tileX, tileY, i, 7);
@@ -64,6 +66,19 @@ void draw() {
   for (int i = 0; i<tiles.length; i++) {
     tiles[i].display();
   }
+  image(shopkeeperSpriteOverworld, 32, 32);
+  drawOverworld();
+
+  up = false;
+  down = false;
+  left = false;
+  right = false;
+  if (doDelay == true) {
+    delay(1000);
+    doDelay = false;
+  }
+}
+void drawOverworld() {
   if (inBattle == false) {
     if (showShop == false) {
       Player.display(up, down, left, right);
@@ -77,16 +92,7 @@ void draw() {
     presser.display();
     presser.mouseOver(mouseX, mouseY);
   }
-
-  up = false;
-  down = false;
-  left = false;
-  right = false;
-  if (doDelay == true) {
-    delay(1000);
-  }
 }
-
 void mouseReleased() {
   if (mouseOverATK == true) {
     monster.attack();
@@ -94,11 +100,6 @@ void mouseReleased() {
     monster.item();
   } else if (mouseOverRUN == true) {
     monster.run();
-  }
-}
-void mousePressed() {
-  if (inBattle == false && showShop == true) {
-    shopkeeper.checkClick();
   }
 }
 
