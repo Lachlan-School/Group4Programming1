@@ -67,7 +67,7 @@ void draw() {
   if (currentScreen == 'c') {   
     characterMove();
   } else if (currentScreen == 'b' ) {
-    //Lachlan was responsible for drawBattle and most of the entry method, including the 
+    //Lachlan was responsible for drawBattle and most of the entry method, including the section with the screen switch.
     drawBattle();
   } else if (currentScreen == 's' ) {
     drawShop();
