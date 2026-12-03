@@ -64,10 +64,17 @@ void draw() {
   presser.buttonChange();
   //This code comes partially from the assignment "Bring your project to life.
   drawOverworld();
-  if (currentScreen == 'c') {   
+  if (showShop == true) {
+    currentScreen = 's';
+  } else if (inBattle == true) {
+    currentScreen = 'b';
+  } else {
+    currentScreen = 'c';
+  }
+  if (currentScreen == 'c') {
     characterMove();
   } else if (currentScreen == 'b' ) {
-    //Lachlan was responsible for drawBattle and most of the entry method, including the section with the screen switch.
+    //Lachlan was responsible for drawBattle and most of the entry method.
     drawBattle();
   } else if (currentScreen == 's' ) {
     drawShop();
