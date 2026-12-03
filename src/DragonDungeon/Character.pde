@@ -36,7 +36,7 @@ class Character {
   //Member Method
   void display(boolean up, boolean down, boolean left, boolean right) {
     if (up == true) {
-      if (tileBiome[upTile] >= 6 && tileBiome[upTile] <= 17) {
+      if (tileBiome[upTile] >= 5 && tileBiome[upTile] <= 17) {
         print("movement failed");
       } else {
         y = y-32;
@@ -45,7 +45,7 @@ class Character {
         tileOn();
       }
     } else if (down == true) {
-      if (tileBiome[downTile] >= 6 && tileBiome[downTile] <= 17) {
+      if (tileBiome[downTile] >= 5 && tileBiome[downTile] <= 17) {
         print("movement failed");
       } else {
         y = y+32;
@@ -54,7 +54,7 @@ class Character {
         tileOn();
       }
     } else if (left == true) {
-      if (tileBiome[leftTile] >= 6 && tileBiome[leftTile] <= 17) {
+      if (tileBiome[leftTile] >= 5 && tileBiome[leftTile] <= 17) {
         print("movement failed");
       } else {
         x = x-32;
@@ -63,7 +63,7 @@ class Character {
         tileOn();
       }
     } else if (right == true) {
-      if (tileBiome[rightTile] >= 6 && tileBiome[rightTile] <= 17) {
+      if (tileBiome[rightTile] >= 5 && tileBiome[rightTile] <= 17) {
         print("movement failed");
       } else {
         x = x+32;
