@@ -9,7 +9,7 @@ class Overworld {
     tileType[0] = "Grass01";
     tileType[1] = "Grass02";
     tileType[2] = "Trees01";
-    tileType[3] = "Trees02";    
+    tileType[3] = "Trees02";
     tileType[4] = "Brick01";
     tileType[5] = "Brick02";
     tileType[7] = "Mountains01";
@@ -40,6 +40,6 @@ class Overworld {
   //Member Method
   void display() {
     image(tileImage, x, y);
-   // text(tileID, x+10, y+10);
+    // text(tileID, x+10, y+10);
   }
 }
