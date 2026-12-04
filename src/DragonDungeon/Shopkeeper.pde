@@ -1,3 +1,5 @@
+//james jia
+
 class Shopkeeper {
   PImage shop;
   PImage shopkeeper;
