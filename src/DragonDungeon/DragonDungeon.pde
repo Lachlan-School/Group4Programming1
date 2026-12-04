@@ -61,7 +61,9 @@ void setup() {
       tileBiome[i] = 2;
     }
     else {
-      tiles[i] = new Overworld(tileX, tileY, i, 0);
+      holdRandom = 1;
+      holdRandom = int(random(0, 1.99999999999));
+      tiles[i] = new Overworld(tileX, tileY, i, holdRandom);
       tileBiome[i] = 0;
     }
   }
