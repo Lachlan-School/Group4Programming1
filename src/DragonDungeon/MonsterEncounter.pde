@@ -2,7 +2,7 @@
 
 class MonsterEncounter {
   String creatureType, textBox;
-  int health, expValue, goldValue, damageValue;
+  int health, expValue, goldValue, damageValue, tempDamageValue;
   float creatureIndex;
   PImage  creatureImage, background;
 
@@ -76,7 +76,7 @@ class MonsterEncounter {
     textSize(25);
     strokeWeight(20);
     fill(0);
-    text(textBox, 152, 464);
+    text(textBox, 132, 470);
   }
   void attack() {
     damageModifier = int(random(1, 2.9999999));
@@ -89,6 +89,7 @@ class MonsterEncounter {
       fill(255);
       textBox = "You defeated a "+creatureType + "! You gain "+goldValue+ " gold! You gain "+expValue + " EXP!";
       doDelay = true;
+      inBattle = false;
     } else {
       monsterTurn();
     }
@@ -105,10 +106,12 @@ class MonsterEncounter {
     }
   }
   void monsterTurn() {
-    hp -= damageValue;
-    textBox = "The " + creatureType + " dealt " + damageValue + " damage to you.";
+    tempDamageValue = damageValue + int(random(0.00001, 2));
+    hp -= tempDamageValue;
+    textBox = "The " + creatureType + " dealt " + tempDamageValue + " damage to you.";
     if (hp <= 0) {
       textBox = "You Died. Score :" + currentXP;
+      amDead = true;
     }
   }
 }
