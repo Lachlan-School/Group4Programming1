@@ -1,174 +1,71 @@
-float x, y, runValue, runChance, runBlock;
-String weaponEquipped, armorEquipped;
-int tileX, tileY, currentTile, str, agi, hp, hpMax, damage, defense, tileCheck, onTile, rightTile, leftTile, upTile, downTile, potionCount, goldCount, holdRandom, damageModifier, damageDealt;
-boolean up, down, left, right, inBattle, decideMonster, mouseOverATK, mouseOverITEM, mouseOverRUN, mouseOverSTART, showShop, amDead;
-PImage attackButton, itemButton, runButton, startButton, shopkeeperSpriteOverworld;
-char currentScreen = 'i';
-PFont Title, normal;
-int currentXP = 0;
-int nextLevelXP = 100;
-int currentLevel = 1;
-boolean doDelay = false;
-int[] tileBiome= new int[736];
-//Call the classes, including Overworld as an array to spawn all 736 tiles.
-Character Player;
-button presser;
-MonsterEncounter monster;
-Shopkeeper shopkeeper;
-Overworld[] tiles = new Overworld[736];
+class Shopkeeper {
+  PImage shop;
+  PImage shopkeeper;
+  PImage weapon;
+  PImage armor;
+  PImage potion;
+  PImage buyButton;
+  boolean showBuyButton = false;
+  String selectedItem = "";
+  int itemPrice = 0;
 
-void setup() {
-  Title = createFont("AlexBrush.ttf", 150);
-  normal = createFont("Roboto.ttf", 30);
-  //Set up the window size, background and other universal variables
-  size(1024, 736);
-  background(#34CE3D);
-  inBattle = false;
-  showShop = false;
-  shopkeeperSpriteOverworld = loadImage("shopkeeperSpriteOverworld.png");
-  //Setup the classes from other tabs, with a for loop to make all 736 of the tiles.
-  Player = new Character();
-  presser = new button();
-  monster = new MonsterEncounter();
-  shopkeeper = new Shopkeeper();
-  for (int i = 0; i<tiles.length; i++) {
-    tileX = i;
-    for (int j = 0; j< tileX; j++) {
-      if (tileX >=32) {
-        tileX = tileX-32;
-      }
-    }
-    tileX *= 32;
-    tileY = i/32;
-    tileY = int(tileY);
-    tileY *= 32;
-    tileCheck = i-tileY;
-    if (i == 33) {
-      tiles[i] = new Overworld(tileX, tileY, i, 5);
-    } else if (tileCheck == 0 || tileCheck == 31 || tileY == 0 || tileY == 704) {
-      //holdRandom = 1;
-      //int(random(1, 2.99999999999));
-      tiles[i] = new Overworld(tileX, tileY, i, 7);
-      tileBiome[i] = 7;
-    } else if (tileCheck == 25) {
-      tiles[i] = new Overworld(tileX, tileY, i, 16);
-      tileBiome[i] = 16;
-    } else if (tileCheck == 26) {
-      tiles[i] = new Overworld(tileX, tileY, i, 12);
-      tileBiome[i] = 12;
-    } else if (tileCheck >= 27 && tileCheck <= 30) {
-    tiles[i] = new Overworld(tileX, tileY, i, 2);
-      tileBiome[i] = 2;
-    }
-    else {
-      holdRandom = 1;
-      holdRandom = int(random(0, 1.99999999999));
-      tiles[i] = new Overworld(tileX, tileY, i, holdRandom);
-      tileBiome[i] = 0;
-    }
+  Shopkeeper() {
+    shop = loadImage("shop.png");
+    shopkeeper = loadImage("shopkeeper.png");
+    weapon = loadImage("weapon.png");
+    armor = loadImage("armor.png");
+    potion = loadImage("potion.png");
+    buyButton = loadImage("buyButton.png");
   }
-}
-void draw() {
-  background(#34CE3D);
-  presser.buttonChange();
-  if (amDead == true) {
-    delay(1000);
-    currentScreen = 'i';
-    amDead = false;
-  }
-  //This code comes partially from the assignment "Bring your project to life.
-  if (currentScreen == 'i') {
-  } else {
-    drawOverworld();
-  }
-  if (currentScreen == 'i') {
-  } else if (showShop == true) {
-    currentScreen = 's';
-  } else if (inBattle == true) {
-    currentScreen = 'b';
-  } else if (hp <= 0) {
-    currentScreen = 'i';
-  } else {
-    currentScreen = 'c';
-  }
-  if (currentScreen == 'c') {
-    characterMove();
-  } else if (currentScreen == 'b') {
-    //Lachlan was responsible for drawBattle and most of the entry method, including the
-    drawBattle();
-  } else if (currentScreen == 's') {
-    drawShop();
-  } else if (currentScreen == 'i') {
-    drawStart();
-  }
-  if (doDelay == true) {
-    delay(1000);
-    doDelay = false;
-  }
-}
-void rebirth () {
-  hp = hpMax;
-  x=512;
-  y=352;
-}
-void drawBattle() {
-  monster.display();
-  presser.display();
-  presser.mouseOver(mouseX, mouseY);
-}
-void drawOverworld() {
-  for (int i = 0; i<tiles.length; i++) {
-    tiles[i].display();
-  }
-  image(shopkeeperSpriteOverworld, 32, 32);
-}
-void drawShop() {
-  shopkeeper.display();
-}
-void drawStart() {
-  background(0);
-  fill(255);
-  textFont(Title);
-  mouseOverStart(mouseX, mouseY);
-  text("Dragon Dungeon", 50, 100);
-  textFont(normal);
-  image(startButton, 384, 512);
-}
-void mouseOverStart (float tempX, float tempY) {
-  if (tempX >= 384 && tempX <= 640 && tempY >= 512 && tempY <= 640) {
-    startButton = loadImage("startButtonDown.png");
-    mouseOverSTART = true;
-  } else {
-    startButton = loadImage("startButton.png");
-    mouseOverSTART = false;
-  }
-}
-void characterMove () {
-  Player.display(up, down, left, right);
-  up = false;
-  down = false;
-  left = false;
-  right = false;
-}
-void mouseReleased() {
-  if (mouseOverSTART == true) {
-    currentScreen = 'c';
-  }
-  if (mouseOverATK == true) {
-    monster.attack();
-  } else if (mouseOverITEM == true) {
-    monster.item();
-  } else if (mouseOverRUN == true) {
-    monster.run();
-  }
-}
 
-void keyPressed() {
-  if (key == 'w' || key == 'W') up = true;
-  if (key == 's' || key == 'S') down = true;
-  if (key == 'a' || key == 'A') left = true;
-  if (key == 'd' || key == 'D') right = true;
-  if ((key == 'q' || key == 'Q') && inBattle == false) {
-    showShop = !showShop;
+  void display() {
+    image(shop, 137, 137, width*1/2, height*1/2);
+    image(shopkeeper, 350, 213, 100, 100);
+    image(weapon, 400, 138, 150, 100);
+    image(armor, 450, 180, 120, 120);
+    image(potion, 350, 140, 60, 60);
+
+    drawBubble();
+
+    if (showBuyButton) {
+      image(buyButton, width*1/3, 400, 120, 50);
+    }
+  }
+
+  void drawBubble() {
+    fill(255);
+    stroke(0);
+    strokeWeight(2);
+    rect(480, 265, 160, 45, 8);
+    fill(0);
+    textSize(12);
+    textAlign(LEFT, TOP);
+
+    if (showBuyButton) {
+      text(selectedItem + ": " + itemPrice + " gold", 488, 273, 144, 35);
+    } else {
+      text("Buy a weapon, some armor, or potions.", 488, 271, 144, 38);
+    }
+  }
+
+  void checkClick() {
+    if (mouseX >= 350 && mouseX <= 410 && mouseY >= 140 && mouseY <= 200) {
+      toggleItem("Potion", 50);
+    } else if (mouseX >= 410 && mouseX <= 550 && mouseY >= 138 && mouseY <= 210) {
+      toggleItem("Weapon", 100);
+    } else if (mouseX >= 450 && mouseX <= 570 && mouseY >= 210 && mouseY <= 300) {
+      toggleItem("Armor", 75);
+    }
+  }
+  void toggleItem(String item, int price) {
+    if (selectedItem.equals(item) && showBuyButton) {
+      showBuyButton = false;
+      selectedItem = "";
+      itemPrice = 0;
+    } else {
+      selectedItem = item;
+      itemPrice = price;
+      showBuyButton = true;
+    }
   }
 }
