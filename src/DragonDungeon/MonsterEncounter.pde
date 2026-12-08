@@ -1,10 +1,12 @@
+// Lachlan Wayment
+
 class MonsterEncounter {
   String creatureType, textBox;
   int health, expValue, goldValue, damageValue, tempDamageValue;
   float creatureIndex;
   PImage  creatureImage, background;
 
-//LachlanWayment
+
   MonsterEncounter() {
 
 
@@ -60,7 +62,7 @@ class MonsterEncounter {
         damageValue = 2;
         textBox = "You encountered a " + creatureType + "!";
         decideMonster = false;
-         }
+      }
     }
     battle();
 
@@ -89,12 +91,12 @@ class MonsterEncounter {
       textBox = "You defeated a "+creatureType + "! You gain "+goldValue+ " gold! You gain "+expValue + " EXP!";
       doDelay = true;
       inBattle = false;
-         } else {
+    } else {
       monsterTurn();
-      }
+    }
   }
   void item() {
-    }
+  }
   void run() {
     runValue = random(1, 100);
     runChance = 50+agi-runBlock;
@@ -103,7 +105,7 @@ class MonsterEncounter {
     } else {
       monsterTurn();
     }
-      }
+  }
   void monsterTurn() {
     tempDamageValue = damageValue + int(random(0.00001, 2.99999999999999999));
     hp -= tempDamageValue;
@@ -112,5 +114,5 @@ class MonsterEncounter {
       textBox = "You Died. Score :" + currentXP;
       amDead = true;
     }
-      }
+  }
 }
