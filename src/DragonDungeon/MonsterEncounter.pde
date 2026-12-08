@@ -16,6 +16,7 @@ class MonsterEncounter {
   void display() {
     if (decideMonster == true) {
       creatureIndex = random(1, 100);
+      if (tileBiome[onTile] == 0 || tileBiome[onTile] == 1) {}
       if (creatureIndex <= 4) {
         creatureType = "MysteriousFae";
         health = 200;
@@ -106,7 +107,7 @@ class MonsterEncounter {
     }
   }
   void monsterTurn() {
-    tempDamageValue = damageValue + int(random(0.00001, 2));
+    tempDamageValue = damageValue + int(random(0.00001, 2.99999999999999999));
     hp -= tempDamageValue;
     textBox = "The " + creatureType + " dealt " + tempDamageValue + " damage to you.";
     if (hp <= 0) {
