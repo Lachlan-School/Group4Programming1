@@ -28,8 +28,7 @@ class Character {
     leftTile = onTile - 1;
     downTile = onTile + 32;
     upTile = onTile -32;
-    weaponEquipped = "rustedDagger";
-    armorEquipped = "none";
+    
 
     p1=loadImage("CharacterS01.png");
   }
@@ -98,4 +97,10 @@ class Character {
     print(" leftTile: " + leftTile);
     print(" rightTile: " + rightTile);
   }
+void weaponIncrease() {
+if(currentWeapon <= 5) {
+currentWeapon++;
+weapon = equippedWeapon[currentWeapon];
+}
+}
 }
