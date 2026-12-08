@@ -168,7 +168,7 @@ void keyPressed() {
   if (key == 's' || key == 'S') down = true;
   if (key == 'a' || key == 'A') left = true;
   if (key == 'd' || key == 'D') right = true;
-  if ((key == 'q' || key == 'Q') && inBattle == false) {
+  if ((key == 'q' || key == 'Q') && inBattle == false && ((upTile == 33 )||( leftTile == 33))) {
     showShop = !showShop;
   }
 }
