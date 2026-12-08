@@ -35,7 +35,6 @@ class Overworld {
     this.tileID = tileID;
     this.tileForm = tileForm;
     tileImage=loadImage(tileType[tileForm] + ".png");
-    // tileImage=loadImage("Grass01" + ".png");
   }
   //Member Method
   void display() {
