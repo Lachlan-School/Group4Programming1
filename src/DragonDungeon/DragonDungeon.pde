@@ -1,5 +1,4 @@
 float x, y, runValue, runChance, runBlock;
-String weaponEquipped, armorEquipped;
 int tileX, tileY, currentTile, str, agi, hp, hpMax, damage, defense, tileCheck, onTile, rightTile, leftTile, upTile, downTile, potionCount, goldCount, holdRandom, damageModifier, damageDealt;
 boolean up, down, left, right, inBattle, decideMonster, mouseOverATK, mouseOverITEM, mouseOverRUN, mouseOverSTART, showShop, amDead, monsterDefeated;
 PImage attackButton, itemButton, runButton, startButton, shopkeeperSpriteOverworld, screenFire;
@@ -9,7 +8,9 @@ int currentXP = 0;
 int nextLevelXP = 100;
 int currentLevel = 1;
 boolean doDelay = false;
-int[] tileBiome= new int[736];
+int[] tileBiome = new int[736];
+string[] weaponEquipped = new String[10];
+string[] armorEquipped = new String[10];
 Timer postBattle;
 //Call the classes, including Overworld as an array to spawn all 736 tiles.
 Character Player;
@@ -38,6 +39,7 @@ screenFire = loadImage("ScreenFire.png");
   hud = new PlayerHUD();
   postBattle = new Timer(3000);
   goldCount = 200;
+  
   for (int i = 0; i<tiles.length; i++) {
     tileX = i;
     for (int j = 0; j< tileX; j++) {
