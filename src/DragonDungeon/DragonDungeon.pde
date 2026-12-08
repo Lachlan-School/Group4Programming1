@@ -10,6 +10,7 @@ int nextLevelXP = 100;
 int currentLevel = 1;
 boolean doDelay = false;
 int[] tileBiome= new int[736];
+Timer postBattle;
 //Call the classes, including Overworld as an array to spawn all 736 tiles.
 Character Player;
 button presser;
@@ -34,6 +35,7 @@ screenFire = loadImage("ScreenFire.png");
   monster = new MonsterEncounter();
   shopkeeper = new Shopkeeper();
   hud = new PlayerHUD();
+  postBattle = new Timer(5000);
   goldCount = 200;
   for (int i = 0; i<tiles.length; i++) {
     tileX = i;
@@ -85,16 +87,7 @@ void draw() {
   } else {
     drawOverworld();
   }
-  if (currentScreen == 'i') {
-  } else if (showShop == true) {
-    currentScreen = 's';
-  } else if (inBattle == true) {
-    currentScreen = 'b';
-  } else if (hp <= 0) {
-    currentScreen = 'i';
-  } else {
-    currentScreen = 'c';
-  }
+  decideScreen();
   if (currentScreen == 'c') {
     characterMove();
   } else if (currentScreen == 'b') {
@@ -108,20 +101,38 @@ void draw() {
   if (currentScreen != 'i') {
     hud.display();
   }
-  if (doDelay == true) {
-    delay(1000);
-    doDelay = false;
-  }
+  
 }
 void rebirth () {
   hp = hpMax;
   x=512;
   y=352;
 }
+void decideScreen() {
+if (currentScreen == 'i') {
+  } else if (showShop == true) {
+    currentScreen = 's';
+  } else if (inBattle == true) {
+    currentScreen = 'b';
+  } else if (hp <= 0) {
+    currentScreen = 'i';
+  } else {
+    currentScreen = 'c';
+  }
+
+}
 void drawBattle() {
   monster.display();
   presser.display();
   presser.mouseOver(mouseX, mouseY);
+  if (doDelay == true) {
+    postBattle.start();
+    doDelay = false;
+  }
+  if (postBattle.isFinished()) {
+  inBattle = false;
+  currentScreen = 'c';
+  }
 }
 void drawOverworld() {
   for (int i = 0; i<tiles.length; i++) {
