@@ -68,7 +68,7 @@ class MonsterEncounter {
     }
     }
     battle();
-
+    monsterDefeated = false;
     creatureImage = loadImage(creatureType + ".png");
     image(creatureImage, 464, 352);
   }
@@ -81,6 +81,7 @@ class MonsterEncounter {
     strokeWeight(20);
     fill(0);
     text(textBox, 132, 430);
+    
   }
   void attack() {
     damageModifier = int(random(1, 2.9999999));
@@ -93,20 +94,23 @@ class MonsterEncounter {
       fill(255);
       textBox = "You defeated a "+creatureType + "! You gain "+goldValue+ " gold! You gain "+expValue + " EXP!";
       doDelay = true;
-      
+      monsterDefeated = true;
     } else {
       monsterTurn();
     }
   }
   void item() {
+    if(monsterDefeated == false) {}
   }
   void run() {
+    if(monsterDefeated == false) {
     runValue = random(1, 100);
     runChance = 50+agi-runBlock;
     if (runValue < runChance) {
       inBattle = false;
     } else {
       monsterTurn();
+    }
     }
   }
   void monsterTurn() {
