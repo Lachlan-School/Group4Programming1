@@ -22,7 +22,7 @@ class MonsterEncounter {
         expValue = 50;
         runBlock =  20;
         goldValue = 5;
-        damageValue = 5;
+        damageValue = 7;
         textBox = "You encountered a " + creatureType + "!";
         decideMonster = false;
       } else {
@@ -31,7 +31,7 @@ class MonsterEncounter {
         expValue = 25;
         runBlock =  10;
         goldValue = 2;
-        damageValue = 2;
+        damageValue = 4;
         textBox = "You encountered a " + creatureType + "!";
         decideMonster = false;
       }
@@ -43,7 +43,7 @@ class MonsterEncounter {
         expValue = 200;
         runBlock =  50;
         goldValue = 50;
-        damageValue = 20;
+        damageValue = 22;
         textBox = "You encountered a " + creatureType + "!";
         decideMonster = false;
       } else if (creatureIndex <= 50) {
@@ -52,7 +52,7 @@ class MonsterEncounter {
         expValue = 150;
         runBlock =  40;
         goldValue = 30;
-        damageValue = 15;
+        damageValue = 17;
         textBox = "You encountered a " + creatureType + "!";
         decideMonster = false;
       } else {
@@ -60,7 +60,7 @@ class MonsterEncounter {
         health = 125;
         expValue = 150;
         goldValue = 10;
-        damageValue = 10;
+        damageValue = 12;
         textBox = "You encountered a " + creatureType + "!";
         decideMonster = false;
         runBlock =  30;
@@ -102,7 +102,13 @@ class MonsterEncounter {
 }
   }
   void item() {
-    if(monsterDefeated == false) {}
+    if(monsterDefeated == false) {
+    if(potionCount <= 0) {
+    textBox = "You do not have any potions"
+      } else {
+    textBox = "You have" + potionCount + "potions. Use a potion?"
+      }
+    }
   }
   void run() {
     if(monsterDefeated == false) {
