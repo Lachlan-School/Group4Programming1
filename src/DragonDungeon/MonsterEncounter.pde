@@ -12,39 +12,11 @@ class MonsterEncounter {
 
     background = loadImage("background.png");
   }
-
   void display() {
     if (decideMonster == true) {
       creatureIndex = random(1, 100);
-      if (tileBiome[onTile] == 0 || tileBiome[onTile] == 1) {}
-      if (creatureIndex <= 4) {
-        creatureType = "MysteriousFae";
-        health = 200;
-        expValue = 200;
-        runBlock =  50;
-        goldValue = 50;
-        damageValue = 20;
-        textBox = "You encountered a " + creatureType + "!";
-        decideMonster = false;
-      } else if (creatureIndex <= 18) {
-        creatureType = "DemonicSprite";
-        health = 150;
-        expValue = 150;
-        runBlock =  40;
-        goldValue = 30;
-        damageValue = 15;
-        textBox = "You encountered a " + creatureType + "!";
-        decideMonster = false;
-      } else if (creatureIndex <= 45.8) {
-        creatureType = "Gryphon";
-        health = 125;
-        expValue = 150;
-        goldValue = 10;
-        damageValue = 10;
-        textBox = "You encountered a " + creatureType + "!";
-        decideMonster = false;
-        runBlock =  30;
-      } else if (creatureIndex <= 73.9) {
+      if(tileBiome[onTile] == 0 || tileBiome[onTile] == 1) {
+        if (creatureIndex <= 25) {
         creatureType = "RedSlime";
         health = 50;
         expValue = 50;
@@ -63,6 +35,37 @@ class MonsterEncounter {
         textBox = "You encountered a " + creatureType + "!";
         decideMonster = false;
       }
+     }     
+      if (tileBiome[onTile] == 2 || tileBiome[onTile] == 3) {
+      if (creatureIndex <= 10) {
+        creatureType = "MysteriousFae";
+        health = 200;
+        expValue = 200;
+        runBlock =  50;
+        goldValue = 50;
+        damageValue = 20;
+        textBox = "You encountered a " + creatureType + "!";
+        decideMonster = false;
+      } else if (creatureIndex <= 50) {
+        creatureType = "DemonicSprite";
+        health = 150;
+        expValue = 150;
+        runBlock =  40;
+        goldValue = 30;
+        damageValue = 15;
+        textBox = "You encountered a " + creatureType + "!";
+        decideMonster = false;
+      } else {
+        creatureType = "Gryphon";
+        health = 125;
+        expValue = 150;
+        goldValue = 10;
+        damageValue = 10;
+        textBox = "You encountered a " + creatureType + "!";
+        decideMonster = false;
+        runBlock =  30;
+      } 
+    }
     }
     battle();
 
@@ -77,7 +80,7 @@ class MonsterEncounter {
     textSize(25);
     strokeWeight(20);
     fill(0);
-    text(textBox, 132, 470);
+    text(textBox, 132, 430);
   }
   void attack() {
     damageModifier = int(random(1, 2.9999999));
@@ -90,7 +93,7 @@ class MonsterEncounter {
       fill(255);
       textBox = "You defeated a "+creatureType + "! You gain "+goldValue+ " gold! You gain "+expValue + " EXP!";
       doDelay = true;
-      inBattle = false;
+      
     } else {
       monsterTurn();
     }
