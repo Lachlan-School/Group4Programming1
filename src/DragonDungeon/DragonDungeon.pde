@@ -9,7 +9,7 @@ int nextLevelXP = 100;
 int currentLevel = 1;
 boolean doDelay = false;
 int[] tileBiome = new int[736];
-string[] weaponEquipped = new String[10];
+string[] weaponEquipped = new String[11];
 string[] armorEquipped = new String[10];
 Timer postBattle;
 //Call the classes, including Overworld as an array to spawn all 736 tiles.
@@ -39,7 +39,27 @@ screenFire = loadImage("ScreenFire.png");
   hud = new PlayerHUD();
   postBattle = new Timer(3000);
   goldCount = 200;
-  
+  weaponEquipped[0] = "rustyDagger";
+  weaponEquipped[1] = "ironDagger";
+  weaponEquipped[2] = "steelDagger";
+  weaponEquipped[3] = "ironShortsword";
+  weaponEquipped[4] = "steelShortsword";
+  weaponEquipped[5] = "ironLongsword";
+  weaponEquipped[6] = "steelLongsword";
+  weaponEquipped[7] = "fireEnchantedLongsword";
+  weaponEquipped[8] = "iceEnchantedLongsword";
+  weaponEquipped[9] = "lightningEnchantedLongsword";
+  weaponEquipped[10] = "elementalEnchantedLongsword";
+  armorEquipped[0] = "leatherTunic";
+  armorEquipped[1] = "leatherArmor";
+  armorEquipped[2] = "chainmail";
+  armorEquipped[3] = "ironChestplate";
+  armorEquipped[4] = "ironArmor";
+  armorEquipped[5] = "steelChestplate";
+  armorEquipped[6] = "steelArmor";
+  armorEquipped[7] = "thornsEnchantedArmor";
+  armorEquipped[8] = "protectionEnchantedArmor";
+  armorEquipped[9] = "masterEnchantedArmor";
   for (int i = 0; i<tiles.length; i++) {
     tileX = i;
     for (int j = 0; j< tileX; j++) {
