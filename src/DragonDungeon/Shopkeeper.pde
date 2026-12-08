@@ -72,16 +72,13 @@ class Shopkeeper {
       
       if (selectedItem.equals("Potion")) {
         potionCount++;
-        hp = min(hp + 25, hpMax); // Optional: also heals health up to hpMax
         potionPrice = int(potionPrice * 1.05);
       } else if (selectedItem.equals("Weapon")) {
         hud.weaponLevel++;
-        damage += 5; // Increases weapon damage variable
         weaponEquipped = "Upgraded Sword +" + hud.weaponLevel;
         weaponPrice = int(weaponPrice * 1.15);
       } else if (selectedItem.equals("Armor")) {
         hud.armorLevel++;
-        defense += 5; // Increases armor defense variable
         armorEquipped = "Upgraded Armor +" + hud.armorLevel;
         armorPrice = int(armorPrice * 1.15);
       }
