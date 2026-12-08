@@ -151,15 +151,18 @@ void characterMove () {
   right = false;
 }
 void mouseReleased() {
-  if (mouseOverSTART == true) {
+  if (currentScreen == 'i' && mouseOverSTART == true) {
     currentScreen = 'c';
-  }
-  if (mouseOverATK == true) {
-    monster.attack();
-  } else if (mouseOverITEM == true) {
-    monster.item();
-  } else if (mouseOverRUN == true) {
-    monster.run();
+  } else if (currentScreen == 's') {
+    shopkeeper.checkClick();
+  } else if (currentScreen == 'b') {
+    if (mouseOverATK == true) {
+      monster.attack();
+    } else if (mouseOverITEM == true) {
+      monster.item();
+    } else if (mouseOverRUN == true) {
+      monster.run();
+    }
   }
 }
 
