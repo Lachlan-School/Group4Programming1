@@ -79,7 +79,6 @@ void draw() {
   background(#34CE3D);
   presser.buttonChange();
   if (amDead == true) {
-    delay(1000);
     currentScreen = 'i';
     amDead = false;
   }
@@ -129,10 +128,14 @@ void drawBattle() {
   if (doDelay == true) {
     postBattle.start();
     doDelay = false;
+monsterDefeated = true;
   }
   if (postBattle.isFinished()) {
   inBattle = false;
   currentScreen = 'c';
+  if(hp <= 0) {
+      amDead = true;
+}
   }
 }
 void drawOverworld() {
