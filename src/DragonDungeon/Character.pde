@@ -1,9 +1,4 @@
 //Gaven Leef
-
-//int currentXP = 0;
-//int nextLevelXP = 100;
-//int currentLevel = 1;
-
 class Character {
   //Member Variables
   float MonsterEncounter;
@@ -18,8 +13,11 @@ class Character {
     hp = hpMax;
     str = 5;
     agi = 5;
+    con = 5;
     damage = 5;
-    defense = 0;
+    defense = 2;
+    overallDamage = 5;
+    overallDefense = 5;
     tempIntX = x/32;
     tempIntY = y/32;
     tempIntY = tempIntY*32;
@@ -91,9 +89,12 @@ class Character {
     hp = hpMax;
     str = str + 1;
     agi = agi + 1;
+    con = con + 1;
     damage = str;
-    defense = 0;
+    defense = int(con/2);
 }
+  overallDamage = damage + (currentWeapon * 5);
+  overallDefense = defense + (currentArmor * 5);
   }
   void tileOn() {
     tempIntX = x/32;
@@ -119,7 +120,7 @@ weapon = equippedWeapon[currentWeapon];
 void armorIncrease() {
 if(currentArmor <= 5) {
 currentArmor++;
-armor = equippedWeapon[currentWeapon];
+armor = equippedArmor[currentArmor];
   }
 }
 }
