@@ -28,7 +28,10 @@ class Character {
     leftTile = onTile - 1;
     downTile = onTile + 32;
     upTile = onTile -32;
-    
+    currentWeapon = 0;
+    currentArmor = 0;
+    weapon = weaponEquipped[currentWeapon];
+    armor = armorEquipped[currentArmor];
 
     p1=loadImage("CharacterS01.png");
   }
@@ -101,6 +104,12 @@ void weaponIncrease() {
 if(currentWeapon <= 5) {
 currentWeapon++;
 weapon = equippedWeapon[currentWeapon];
+}
+}
+void armorIncrease() {
+if(currentArmor <= 5) {
+currentArmor++;
+armor = equippedWeapon[currentWeapon];
 }
 }
 }
