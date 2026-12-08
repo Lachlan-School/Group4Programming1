@@ -85,6 +85,16 @@ class Character {
       decideMonster = true;
     }
   }
+  void statUpdate() {
+  if(levelUpdate == true) {
+   hpMax = hpMax + 10;
+    hp = hpMax;
+    str = str + 1;
+    agi = agi + 1;
+    damage = str;
+    defense = 0;
+}
+  }
   void tileOn() {
     tempIntX = x/32;
     tempIntY = y/32;
@@ -104,12 +114,12 @@ void weaponIncrease() {
 if(currentWeapon <= 5) {
 currentWeapon++;
 weapon = equippedWeapon[currentWeapon];
-}
+  }
 }
 void armorIncrease() {
 if(currentArmor <= 5) {
 currentArmor++;
 armor = equippedWeapon[currentWeapon];
-}
+  }
 }
 }
