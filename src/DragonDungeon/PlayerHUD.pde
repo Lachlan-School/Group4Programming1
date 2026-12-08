@@ -6,7 +6,7 @@ class PlayerHUD {
     float boxW = 220;
     float boxX = width - boxW - 15; // 15px margin from the right edge
 
-    fill(0, 0, 0, 180);
+    fill(0);
     stroke(255);
     strokeWeight(2);
     rect(boxX, 15, boxW, 115, 8);
