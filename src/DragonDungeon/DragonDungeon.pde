@@ -133,13 +133,17 @@ void drawShop() {
   shopkeeper.display();
 }
 void drawStart() {
-image(screenFire, 0, 0);
   background(0);
+  image(screenFire, 0, 0);
   fill(255);
   textFont(Title);
   mouseOverStart(mouseX, mouseY);
   text("Dragon Dungeon", 50, 100);
   textFont(normal);
+  textSize(50);
+  text("Buttons:", 50, 200);
+  text("WASD to move", 50, 250);
+  text("Press Q next to the shopkeeper to buy stuff", 50, 300);
   image(startButton, 384, 512);
 }
 void mouseOverStart (float tempX, float tempY) {
