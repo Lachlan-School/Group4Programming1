@@ -125,6 +125,7 @@ void draw() {
     hud.display();
   }
   void updateEquipment();
+  void updateStatistics();
 }
 void rebirth () {
   hp = hpMax;
@@ -140,6 +141,9 @@ if (weaponUpdate = true) {
 player.weaponIncrease();
 weaponUpdate = false;
 }
+}
+void updateStatistics() {
+    player.statUpdate();
 }
 void decideScreen() {
 if (currentScreen == 'i') {
