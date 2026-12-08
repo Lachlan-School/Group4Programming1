@@ -8,7 +8,10 @@ class Shopkeeper {
   boolean showBuyButton = false;
   String selectedItem = "";
   int itemPrice = 0;
-
+  int weaponPrice, armorPrice, potionPrice;
+  weaponPrice = 200;
+  armorPrice = 150;
+  potionPrice = 100;
   Shopkeeper() {
     shop = loadImage("shop.png");
     shopkeeper = loadImage("shopkeeper.png");
@@ -54,34 +57,34 @@ class Shopkeeper {
       buyItem();
       return;
     }
-
     // Item selection clicks
     if (mouseX >= 350 && mouseX <= 410 && mouseY >= 140 && mouseY <= 200) {
-      toggleItem("Potion", 50);
+      toggleItem("Potion", potionPrice);
     } else if (mouseX >= 410 && mouseX <= 550 && mouseY >= 138 && mouseY <= 210) {
-      toggleItem("Weapon", 100);
+      toggleItem("Weapon", weaponPrice);
     } else if (mouseX >= 450 && mouseX <= 570 && mouseY >= 210 && mouseY <= 300) {
-      toggleItem("Armor", 75);
+      toggleItem("Armor", armorPrice);
     }
   }
-
   void buyItem() {
     if (goldCount >= itemPrice) {
       goldCount -= itemPrice; // Decrease gold by price
-
+      
       if (selectedItem.equals("Potion")) {
         potionCount++;
         hp = min(hp + 25, hpMax); // Optional: also heals health up to hpMax
+        potionPrice = int(potionPrice * 1.05);
       } else if (selectedItem.equals("Weapon")) {
         hud.weaponLevel++;
         damage += 5; // Increases weapon damage variable
         weaponEquipped = "Upgraded Sword +" + hud.weaponLevel;
+        weaponPrice = int(weaponPrice * 1.15);
       } else if (selectedItem.equals("Armor")) {
         hud.armorLevel++;
         defense += 5; // Increases armor defense variable
         armorEquipped = "Upgraded Armor +" + hud.armorLevel;
+        armorPrice = int(armorPrice * 1.15);
       }
-
       // Hide buy button after purchase
       showBuyButton = false;
       selectedItem = "";
