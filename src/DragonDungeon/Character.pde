@@ -13,7 +13,7 @@ class Character {
   //Constructor
   Character() {
     x=512;
-    y=352;    
+    y=352;
     hpMax = 100;
     hp = hpMax;
     str = 5;
