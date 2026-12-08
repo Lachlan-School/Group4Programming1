@@ -1,118 +1,179 @@
-// Lachlan Wayment
+float x, y, runValue, runChance, runBlock;
+String weaponEquipped, armorEquipped;
+int tileX, tileY, currentTile, str, agi, hp, hpMax, damage, defense, tileCheck, onTile, rightTile, leftTile, upTile, downTile, potionCount, goldCount, holdRandom, damageModifier, damageDealt;
+boolean up, down, left, right, inBattle, decideMonster, mouseOverATK, mouseOverITEM, mouseOverRUN, mouseOverSTART, showShop, amDead;
+PImage attackButton, itemButton, runButton, startButton, shopkeeperSpriteOverworld, screenFire;
+char currentScreen = 'i';
+PFont Title, normal;
+int currentXP = 0;
+int nextLevelXP = 100;
+int currentLevel = 1;
+boolean doDelay = false;
+int[] tileBiome= new int[736];
+//Call the classes, including Overworld as an array to spawn all 736 tiles.
+Character Player;
+button presser;
+MonsterEncounter monster;
+Shopkeeper shopkeeper;
+Overworld[] tiles = new Overworld[736];
 
-class MonsterEncounter {
-  String creatureType, textBox;
-  int health, expValue, goldValue, damageValue, tempDamageValue;
-  float creatureIndex;
-  PImage  creatureImage, background;
-
-
-  MonsterEncounter() {
-
-
-    background = loadImage("background.png");
-  }
-
-  void display() {
-    if (decideMonster == true) {
-      creatureIndex = random(1, 100);
-      if (tileBiome[onTile] == 0 || tileBiome[onTile] == 1) {}
-      if (creatureIndex <= 4) {
-        creatureType = "MysteriousFae";
-        health = 200;
-        expValue = 200;
-        runBlock =  50;
-        goldValue = 50;
-        damageValue = 20;
-        textBox = "You encountered a " + creatureType + "!";
-        decideMonster = false;
-      } else if (creatureIndex <= 18) {
-        creatureType = "DemonicSprite";
-        health = 150;
-        expValue = 150;
-        runBlock =  40;
-        goldValue = 30;
-        damageValue = 15;
-        textBox = "You encountered a " + creatureType + "!";
-        decideMonster = false;
-      } else if (creatureIndex <= 45.8) {
-        creatureType = "Gryphon";
-        health = 125;
-        expValue = 150;
-        goldValue = 10;
-        damageValue = 10;
-        textBox = "You encountered a " + creatureType + "!";
-        decideMonster = false;
-        runBlock =  30;
-      } else if (creatureIndex <= 73.9) {
-        creatureType = "RedSlime";
-        health = 50;
-        expValue = 50;
-        runBlock =  20;
-        goldValue = 5;
-        damageValue = 5;
-        textBox = "You encountered a " + creatureType + "!";
-        decideMonster = false;
-      } else {
-        creatureType = "BlueSlime";
-        health = 25;
-        expValue = 25;
-        runBlock =  10;
-        goldValue = 2;
-        damageValue = 2;
-        textBox = "You encountered a " + creatureType + "!";
-        decideMonster = false;
+void setup() {
+  Title = createFont("AlexBrush.ttf", 150);
+  normal = createFont("Roboto.ttf", 30);
+  screenFire = loadImage("ScreenFire.png");
+  //Set up the window size, background and other universal variables
+  size(1024, 736);
+  background(#34CE3D);
+  inBattle = false;
+  showShop = false;
+  shopkeeperSpriteOverworld = loadImage("shopkeeperSpriteOverworld.png");
+  //Setup the classes from other tabs, with a for loop to make all 736 of the tiles.
+  Player = new Character();
+  presser = new button();
+  monster = new MonsterEncounter();
+  shopkeeper = new Shopkeeper();
+  for (int i = 0; i<tiles.length; i++) {
+    tileX = i;
+    for (int j = 0; j< tileX; j++) {
+      if (tileX >=32) {
+        tileX = tileX-32;
       }
     }
-    battle();
+    tileX *= 32;
+    tileY = i/32;
+    tileY = int(tileY);
+    tileY *= 32;
+    tileCheck = i-tileY;
+    if (i == 33) {
+      tiles[i] = new Overworld(tileX, tileY, i, 5);
+    } else if (tileCheck == 0 || tileCheck == 31 || tileY == 0 || tileY == 704) {
+      //holdRandom = 1;
+      //int(random(1, 2.99999999999));
+      tiles[i] = new Overworld(tileX, tileY, i, 7);
+      tileBiome[i] = 7;
+    } else if (tileCheck == 25) {
+      tiles[i] = new Overworld(tileX, tileY, i, 16);
+      tileBiome[i] = 16;
+    } else if (tileCheck == 26) {
+      tiles[i] = new Overworld(tileX, tileY, i, 12);
+      tileBiome[i] = 12;
+    } else if (tileCheck >= 27 && tileCheck <= 30) {
+      tiles[i] = new Overworld(tileX, tileY, i, 2);
+      tileBiome[i] = 2;
+    } else {
+      holdRandom = 1;
+      holdRandom = int(random(0, 1.99999999999));
+      tiles[i] = new Overworld(tileX, tileY, i, holdRandom);
+      tileBiome[i] = 0;
+    }
+  }
+}
+void draw() {
+  background(#34CE3D);
+  presser.buttonChange();
+  if (amDead == true) {
+    delay(1000);
+    currentScreen = 'i';
+    amDead = false;
+  }
+  //This code comes partially from the assignment "Bring your project to life.
+  if (currentScreen == 'i') {
+  } else {
+    drawOverworld();
+  }
+  if (currentScreen == 'i') {
+  } else if (showShop == true) {
+    currentScreen = 's';
+  } else if (inBattle == true) {
+    currentScreen = 'b';
+  } else if (hp <= 0) {
+    currentScreen = 'i';
+  } else {
+    currentScreen = 'c';
+  }
+  if (currentScreen == 'c') {
+    characterMove();
+  } else if (currentScreen == 'b') {
+    //Lachlan was responsible for drawBattle and most of the entry method, including the
+    drawBattle();
+  } else if (currentScreen == 's') {
+    drawShop();
+  } else if (currentScreen == 'i') {
+    drawStart();
+  }
+  if (doDelay == true) {
+    delay(1000);
+    doDelay = false;
+  }
+}
+void rebirth () {
+  hp = hpMax;
+  x=512;
+  y=352;
+}
+void drawBattle() {
+  monster.display();
+  presser.display();
+  presser.mouseOver(mouseX, mouseY);
+}
+void drawOverworld() {
+  for (int i = 0; i<tiles.length; i++) {
+    tiles[i].display();
+  }
+  image(shopkeeperSpriteOverworld, 32, 32);
+}
+void drawShop() {
+  shopkeeper.display();
+}
+void drawStart() {
+  background(0);
+  image(screenFire, 0, 0);
+  fill(255);
+  textFont(Title);
+  mouseOverStart(mouseX, mouseY);
+  text("Dragon Dungeon", 50, 100);
+  textFont(normal);
+  textSize(50);
+  text("Buttons:", 50, 200);
+  text("WASD to move", 50, 250);
+  text("Press Q next to the shopkeeper to buy stuff", 50, 300);
+  image(startButton, 384, 512);
+}
+void mouseOverStart (float tempX, float tempY) {
+  if (tempX >= 384 && tempX <= 640 && tempY >= 512 && tempY <= 640) {
+    startButton = loadImage("startButtonDown.png");
+    mouseOverSTART = true;
+  } else {
+    startButton = loadImage("startButton.png");
+    mouseOverSTART = false;
+  }
+}
+void characterMove () {
+  Player.display(up, down, left, right);
+  up = false;
+  down = false;
+  left = false;
+  right = false;
+}
+void mouseReleased() {
+  if (mouseOverSTART == true) {
+    currentScreen = 'c';
+  }
+  if (mouseOverATK == true) {
+    monster.attack();
+  } else if (mouseOverITEM == true) {
+    monster.item();
+  } else if (mouseOverRUN == true) {
+    monster.run();
+  }
+}
 
-    creatureImage = loadImage(creatureType + ".png");
-    image(creatureImage, 464, 352);
-  }
-  void battle() {
-    image(background, 137, 137, width*2/3, height*2/3);
-    fill(255);
-    strokeWeight(5);
-    rect(139, 416, 676, 64);
-    textSize(25);
-    strokeWeight(20);
-    fill(0);
-    text(textBox, 132, 470);
-  }
-  void attack() {
-    damageModifier = int(random(1, 2.9999999));
-    health-=damage + damageModifier;
-    damageDealt = damage + damageModifier;
-    textBox = "You dealt " + damage + " damage to the " +creatureType + "!";
-    if (health <= 0) {
-      currentXP += expValue;
-      goldCount += goldValue;
-      fill(255);
-      textBox = "You defeated a "+creatureType + "! You gain "+goldValue+ " gold! You gain "+expValue + " EXP!";
-      doDelay = true;
-      inBattle = false;
-    } else {
-      monsterTurn();
-    }
-  }
-  void item() {
-  }
-  void run() {
-    runValue = random(1, 100);
-    runChance = 50+agi-runBlock;
-    if (runValue < runChance) {
-      inBattle = false;
-    } else {
-      monsterTurn();
-    }
-  }
-  void monsterTurn() {
-    tempDamageValue = damageValue + int(random(0.00001, 2.99999999999999999));
-    hp -= tempDamageValue;
-    textBox = "The " + creatureType + " dealt " + tempDamageValue + " damage to you.";
-    if (hp <= 0) {
-      textBox = "You Died. Score :" + currentXP;
-      amDead = true;
-    }
+void keyPressed() {
+  if (key == 'w' || key == 'W') up = true;
+  if (key == 's' || key == 'S') down = true;
+  if (key == 'a' || key == 'A') left = true;
+  if (key == 'd' || key == 'D') right = true;
+  if ((key == 'q' || key == 'Q') && inBattle == false && ((upTile == 33 )||( leftTile == 33))) {
+    showShop = !showShop;
   }
 }
