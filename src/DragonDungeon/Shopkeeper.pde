@@ -75,11 +75,11 @@ class Shopkeeper {
         potionPrice = int(potionPrice * 1.05);
       } else if (selectedItem.equals("Weapon")) {
         hud.weaponLevel++;
-        weaponEquipped = "Upgraded Sword +" + hud.weaponLevel;
+        updateWeapon = true;
         weaponPrice = int(weaponPrice * 1.15);
       } else if (selectedItem.equals("Armor")) {
         hud.armorLevel++;
-        armorEquipped = "Upgraded Armor +" + hud.armorLevel;
+        armorUpdate = true;
         armorPrice = int(armorPrice * 1.15);
       }
       // Hide buy button after purchase
