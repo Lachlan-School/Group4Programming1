@@ -1,7 +1,7 @@
 float x, y, runValue, runChance, runBlock;
 String weapon, armor;
 int tileX, tileY, currentTile, str, agi, hp, hpMax, damage, defense, tileCheck, onTile, rightTile, leftTile, upTile, downTile, potionCount, goldCount, holdRandom, damageModifier, damageDealt, currentWeapon, currentArmor;
-boolean up, down, left, right, inBattle, decideMonster, mouseOverATK, mouseOverITEM, mouseOverRUN, mouseOverSTART, showShop, amDead, monsterDefeated;
+boolean up, down, left, right, inBattle, decideMonster, mouseOverATK, mouseOverITEM, mouseOverRUN, mouseOverSTART, showShop, amDead, monsterDefeated, weaponUpdate, armorUpdate;
 PImage attackButton, itemButton, runButton, startButton, shopkeeperSpriteOverworld, screenFire;
 char currentScreen = 'i';
 PFont Title, normal;
@@ -124,12 +124,22 @@ void draw() {
   if (currentScreen != 'i') {
     hud.display();
   }
-  
+  void updateEquipment();
 }
 void rebirth () {
   hp = hpMax;
   x=512;
   y=352;
+}
+void updateEquipment() {
+if (armorUpdate = true) {
+player.armorIncrease();
+armorUpdate = false;
+}
+if (weaponUpdate = true) {
+player.weaponIncrease();
+weaponUpdate = false;
+}
 }
 void decideScreen() {
 if (currentScreen == 'i') {
