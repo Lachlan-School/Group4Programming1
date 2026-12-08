@@ -2,7 +2,7 @@ float x, y, runValue, runChance, runBlock;
 String weaponEquipped, armorEquipped;
 int tileX, tileY, currentTile, str, agi, hp, hpMax, damage, defense, tileCheck, onTile, rightTile, leftTile, upTile, downTile, potionCount, goldCount, holdRandom, damageModifier, damageDealt;
 boolean up, down, left, right, inBattle, decideMonster, mouseOverATK, mouseOverITEM, mouseOverRUN, mouseOverSTART, showShop, amDead;
-PImage attackButton, itemButton, runButton, startButton, shopkeeperSpriteOverworld;
+PImage attackButton, itemButton, runButton, startButton, shopkeeperSpriteOverworld, screenFire;
 char currentScreen = 'i';
 PFont Title, normal;
 int currentXP = 0;
@@ -21,6 +21,7 @@ Overworld[] tiles = new Overworld[736];
 void setup() {
   Title = createFont("AlexBrush.ttf", 150);
   normal = createFont("Roboto.ttf", 30);
+screenFire = loadImage("ScreenFire.png");
   //Set up the window size, background and other universal variables
   size(1024, 736);
   background(#34CE3D);
@@ -132,6 +133,7 @@ void drawShop() {
   shopkeeper.display();
 }
 void drawStart() {
+image(screenFire, 0, 0);
   background(0);
   fill(255);
   textFont(Title);
