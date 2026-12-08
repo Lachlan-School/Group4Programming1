@@ -15,6 +15,7 @@ Character Player;
 button presser;
 MonsterEncounter monster;
 Shopkeeper shopkeeper;
+PlayerHUD hud;
 Overworld[] tiles = new Overworld[736];
 
 void setup() {
@@ -31,6 +32,8 @@ void setup() {
   presser = new button();
   monster = new MonsterEncounter();
   shopkeeper = new Shopkeeper();
+  hud = new PlayerHUD();
+  goldCount = 200;
   for (int i = 0; i<tiles.length; i++) {
     tileX = i;
     for (int j = 0; j< tileX; j++) {
@@ -100,6 +103,9 @@ void draw() {
     drawShop();
   } else if (currentScreen == 'i') {
     drawStart();
+  }
+  if (currentScreen != 'i') {
+    hud.display();
   }
   if (doDelay == true) {
     delay(1000);
