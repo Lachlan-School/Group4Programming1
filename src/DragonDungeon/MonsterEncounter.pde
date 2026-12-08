@@ -84,6 +84,7 @@ class MonsterEncounter {
     
   }
   void attack() {
+    if(monsterDefeated == false) {
     damageModifier = int(random(1, 2.9999999));
     health-=damage + damageModifier;
     damageDealt = damage + damageModifier;
@@ -98,6 +99,7 @@ class MonsterEncounter {
     } else {
       monsterTurn();
     }
+}
   }
   void item() {
     if(monsterDefeated == false) {}
@@ -119,7 +121,7 @@ class MonsterEncounter {
     textBox = "The " + creatureType + " dealt " + tempDamageValue + " damage to you.";
     if (hp <= 0) {
       textBox = "You Died. Score :" + currentXP;
-      amDead = true;
+  doDelay = true;
     }
   }
 }
