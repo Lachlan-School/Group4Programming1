@@ -5,11 +5,7 @@ class MonsterEncounter {
   int health, expValue, goldValue, damageValue, tempDamageValue;
   float creatureIndex;
   PImage  creatureImage, background;
-
-
   MonsterEncounter() {
-
-
     background = loadImage("background.png");
   }
   void display() {
@@ -91,6 +87,10 @@ class MonsterEncounter {
     textBox = "You dealt " + damage + " damage to the " +creatureType + "!";
     if (health <= 0) {
       currentXP += expValue;
+      if (currentXP >= nextLevelXP) {
+      currentLevel++;
+      updateLevel = true;
+      }
       goldCount += goldValue;
       fill(255);
       textBox = "You defeated a "+creatureType + "! You gain "+goldValue+ " gold! You gain "+expValue + " EXP!";
@@ -118,7 +118,7 @@ class MonsterEncounter {
       inBattle = false;
     } else {
       monsterTurn();
-    }
+      }
     }
   }
   void monsterTurn() {
