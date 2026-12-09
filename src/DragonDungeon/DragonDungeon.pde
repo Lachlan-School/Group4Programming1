@@ -1,7 +1,7 @@
 float x, y, runValue, runChance, runBlock;
 String weapon, armor;
 int tileX, tileY, currentTile, str, agi, con, hp, hpMax, damage, totalDamage, defense, totalDefense, tileCheck, onTile, rightTile, leftTile, upTile, downTile, potionCount, goldCount, holdRandom, damageModifier, damageDealt, currentWeapon, currentArmor;
-boolean up, down, left, right, inBattle, decideMonster, mouseOverATK, mouseOverITEM, mouseOverRUN, mouseOverSTART, showShop, amDead, monsterDefeated, weaponUpdate, armorUpdate, levelUpdate;
+boolean up, down, left, right, inBattle, decideMonster, mouseOverATK, mouseOverITEM, mouseOverRUN, mouseOverSTART, showShop, amDead, monsterDefeated, weaponUpdate, armorUpdate, levelUpdate, battleOver;
 PImage attackButton, itemButton, runButton, startButton, shopkeeperSpriteOverworld, screenFire;
 char currentScreen = 'i';
 PFont Title, normal;
@@ -10,8 +10,8 @@ int nextLevelXP = 100;
 int currentLevel = 1;
 boolean doDelay = false;
 int[] tileBiome = new int[736];
-string[] weaponEquipped = new String[11];
-string[] armorEquipped = new String[10];
+String[] weaponEquipped = new String[11];
+String[] armorEquipped = new String[10];
 Timer postBattle;
 //Call the classes, including Overworld as an array to spawn all 736 tiles.
 Character Player;
@@ -24,7 +24,7 @@ Overworld[] tiles = new Overworld[736];
 void setup() {
   Title = createFont("AlexBrush.ttf", 150);
   normal = createFont("Roboto.ttf", 30);
-screenFire = loadImage("ScreenFire.png");
+  screenFire = loadImage("ScreenFire.png");
   //Set up the window size, background and other universal variables
   size(1024, 736);
   background(#34CE3D);
@@ -38,7 +38,7 @@ screenFire = loadImage("ScreenFire.png");
   monster = new MonsterEncounter();
   shopkeeper = new Shopkeeper();
   hud = new PlayerHUD();
-  postBattle = new Timer(3000);
+  postBattle = new Timer(750);
   goldCount = 200;
   weaponEquipped[0] = "rustyDagger";
   weaponEquipped[1] = "ironDagger";
@@ -74,7 +74,7 @@ screenFire = loadImage("ScreenFire.png");
     tileY *= 32;
     tileCheck = i-tileY;
     if (i == 33) {
-      tiles[i] = new Overworld(tileX, tileY, i, 5);
+      tiles[i] = new Overworld(tileX, tileY, i, 18);
     } else if (tileCheck == 0 || tileCheck == 31 || tileY == 0 || tileY == 704) {
       //holdRandom = 1;
       //int(random(1, 2.99999999999));
@@ -87,10 +87,9 @@ screenFire = loadImage("ScreenFire.png");
       tiles[i] = new Overworld(tileX, tileY, i, 12);
       tileBiome[i] = 12;
     } else if (tileCheck >= 27 && tileCheck <= 30) {
-    tiles[i] = new Overworld(tileX, tileY, i, 2);
+      tiles[i] = new Overworld(tileX, tileY, i, 2);
       tileBiome[i] = 2;
-    }
-    else {
+    } else {
       holdRandom = 1;
       holdRandom = int(random(0, 1.99999999999));
       tiles[i] = new Overworld(tileX, tileY, i, holdRandom);
@@ -124,8 +123,8 @@ void draw() {
   if (currentScreen != 'i') {
     hud.display();
   }
-  void updateEquipment();
-  void updateStatistics();
+  updateEquipment();
+  updateStatistics();
 }
 void rebirth () {
   hp = hpMax;
@@ -133,20 +132,20 @@ void rebirth () {
   y=352;
 }
 void updateEquipment() {
-if (armorUpdate = true) {
-player.armorIncrease();
-armorUpdate = false;
-}
-if (weaponUpdate = true) {
-player.weaponIncrease();
-weaponUpdate = false;
-}
+  if (armorUpdate == true) {
+    Player.armorIncrease();
+    armorUpdate = false;
+  }
+  if (weaponUpdate == true) {
+    Player.weaponIncrease();
+    weaponUpdate = false;
+  }
 }
 void updateStatistics() {
-    player.statUpdate();
+  Player.statUpdate();
 }
 void decideScreen() {
-if (currentScreen == 'i') {
+  if (currentScreen == 'i') {
   } else if (showShop == true) {
     currentScreen = 's';
   } else if (inBattle == true) {
@@ -156,7 +155,6 @@ if (currentScreen == 'i') {
   } else {
     currentScreen = 'c';
   }
-
 }
 void drawBattle() {
   monster.display();
@@ -165,14 +163,14 @@ void drawBattle() {
   if (doDelay == true) {
     postBattle.start();
     doDelay = false;
-monsterDefeated = true;
+    monsterDefeated = true;
   }
   if (postBattle.isFinished()) {
-  inBattle = false;
-  currentScreen = 'c';
-  if(hp <= 0) {
+    inBattle = false;
+    currentScreen = 'c';
+    if (hp <= 0) {
       amDead = true;
-}
+    }
   }
 }
 void drawOverworld() {
@@ -220,12 +218,14 @@ void mouseReleased() {
   } else if (currentScreen == 's') {
     shopkeeper.checkClick();
   } else if (currentScreen == 'b') {
-    if (mouseOverATK == true) {
-      monster.attack();
-    } else if (mouseOverITEM == true) {
-      monster.item();
-    } else if (mouseOverRUN == true) {
-      monster.run();
+    if (battleOver == false) {
+      if (mouseOverATK == true) {
+        monster.attack();
+      } else if (mouseOverITEM == true) {
+        monster.item();
+      } else if (mouseOverRUN == true) {
+        monster.run();
+      }
     }
   }
 }
