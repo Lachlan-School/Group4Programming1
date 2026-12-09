@@ -1,4 +1,4 @@
-// All code from Daniel Shiffman
+// Base code from Daniel Shiffman
 
 class Timer {
 
@@ -16,14 +16,14 @@ class Timer {
     isActive = true;
   }
 
-  // The function isFinished() returns true if 5,000 ms have passed. 
+  // The function isFinished() returns true if 5,000 ms have passed.
   // The work of the timer is farmed out to this method.
-  boolean isFinished() { 
+  boolean isFinished() {
     // Check how much time has passed
     int passedTime = millis()- savedTime;
     if (passedTime > totalTime && isActive == true) {
       isActive = false;
-      return true;      
+      return true;
     } else {
       return false;
     }
