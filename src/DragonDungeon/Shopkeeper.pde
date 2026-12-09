@@ -9,9 +9,7 @@ class Shopkeeper {
   String selectedItem = "";
   int itemPrice = 0;
   int weaponPrice, armorPrice, potionPrice;
-  weaponPrice = 200;
-  armorPrice = 150;
-  potionPrice = 100;
+
   Shopkeeper() {
     shop = loadImage("shop.png");
     shopkeeper = loadImage("shopkeeper.png");
@@ -19,6 +17,9 @@ class Shopkeeper {
     armor = loadImage("armor.png");
     potion = loadImage("potion.png");
     buyButton = loadImage("buyButton.png");
+    weaponPrice = 150;
+    armorPrice = 150;
+    potionPrice = 100;
   }
 
   void display() {
@@ -69,16 +70,14 @@ class Shopkeeper {
   void buyItem() {
     if (goldCount >= itemPrice) {
       goldCount -= itemPrice; // Decrease gold by price
-      
+
       if (selectedItem.equals("Potion")) {
         potionCount++;
         potionPrice = int(potionPrice * 1.05);
       } else if (selectedItem.equals("Weapon")) {
-        hud.weaponLevel++;
-        updateWeapon = true;
+        weaponUpdate = true;
         weaponPrice = int(weaponPrice * 1.15);
       } else if (selectedItem.equals("Armor")) {
-        hud.armorLevel++;
         armorUpdate = true;
         armorPrice = int(armorPrice * 1.15);
       }
