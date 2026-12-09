@@ -5,63 +5,66 @@ class MonsterEncounter {
   int health, expValue, goldValue, damageValue, tempDamageValue;
   float creatureIndex;
   PImage  creatureImage, background;
+  boolean haveRecievedRewards;
   MonsterEncounter() {
     background = loadImage("background.png");
   }
   void display() {
     if (decideMonster == true) {
+      haveRecievedRewards = false;
+      battleOver = false;
       creatureIndex = random(1, 100);
-      if(tileBiome[onTile] == 0 || tileBiome[onTile] == 1) {
+      if (tileBiome[onTile] == 0 || tileBiome[onTile] == 1) {
         if (creatureIndex <= 25) {
-        creatureType = "RedSlime";
-        health = 50;
-        expValue = 50;
-        runBlock =  20;
-        goldValue = 5;
-        damageValue = 7;
-        textBox = "You encountered a " + creatureType + "!";
-        decideMonster = false;
-      } else {
-        creatureType = "BlueSlime";
-        health = 25;
-        expValue = 25;
-        runBlock =  10;
-        goldValue = 2;
-        damageValue = 4;
-        textBox = "You encountered a " + creatureType + "!";
-        decideMonster = false;
+          creatureType = "RedSlime";
+          health = 50;
+          expValue = 50;
+          runBlock =  20;
+          goldValue = 5;
+          damageValue = 5;
+          textBox = "You encountered a " + creatureType + "!";
+          decideMonster = false;
+        } else {
+          creatureType = "BlueSlime";
+          health = 25;
+          expValue = 25;
+          runBlock =  10;
+          goldValue = 2;
+          damageValue = 3;
+          textBox = "You encountered a " + creatureType + "!";
+          decideMonster = false;
+        }
       }
-     }     
       if (tileBiome[onTile] == 2 || tileBiome[onTile] == 3) {
-      if (creatureIndex <= 10) {
-        creatureType = "MysteriousFae";
-        health = 200;
-        expValue = 200;
-        runBlock =  50;
-        goldValue = 50;
-        damageValue = 22;
-        textBox = "You encountered a " + creatureType + "!";
-        decideMonster = false;
-      } else if (creatureIndex <= 50) {
-        creatureType = "DemonicSprite";
-        health = 150;
-        expValue = 150;
-        runBlock =  40;
-        goldValue = 30;
-        damageValue = 17;
-        textBox = "You encountered a " + creatureType + "!";
-        decideMonster = false;
-      } else {
-        creatureType = "Gryphon";
-        health = 125;
-        expValue = 150;
-        goldValue = 10;
-        damageValue = 12;
-        textBox = "You encountered a " + creatureType + "!";
-        decideMonster = false;
-        runBlock =  30;
-      } 
-    }
+        if (creatureIndex <= 10) {
+          creatureType = "MysteriousFae";
+          health = 200;
+          expValue = 200;
+          runBlock =  50;
+          goldValue = 50;
+          damageValue = 22;
+          textBox = "You encountered a " + creatureType + "!";
+          decideMonster = false;
+        } else if (creatureIndex <= 50) {
+          creatureType = "DemonicSprite";
+          health = 150;
+          expValue = 150;
+          runBlock =  40;
+          goldValue = 30;
+          damageValue = 17;
+          textBox = "You encountered a " + creatureType + "!";
+          decideMonster = false;
+        } else {
+          creatureType = "Gryphon";
+          health = 125;
+          expValue = 150;
+          goldValue = 10;
+          damageValue = 12;
+          textBox = "You encountered a " + creatureType + "!";
+          decideMonster = false;
+          runBlock =  30;
+        }
+      }
     }
     battle();
     monsterDefeated = false;
@@ -77,57 +80,60 @@ class MonsterEncounter {
     strokeWeight(20);
     fill(0);
     text(textBox, 132, 430);
-    
   }
   void attack() {
-    if(monsterDefeated == false) {
-    damageModifier = int(random(1, 2.9999999));
-    health-=damage + damageModifier;
-    damageDealt = damage + damageModifier;
-    textBox = "You dealt " + damage + " damage to the " +creatureType + "!";
-    if (health <= 0) {
-      currentXP += expValue;
-      if (currentXP >= nextLevelXP) {
-      currentLevel++;
-      updateLevel = true;
+    if (monsterDefeated == false && battleOver == false) {
+      damageModifier = int(random(1, 2.9999999));
+      health-=damage + damageModifier;
+      damageDealt = damage + damageModifier;
+      textBox = "You dealt " + damage + " damage to the " +creatureType + "!";
+      if (health <= 0 && haveRecievedRewards == false) {
+        battleOver = true;
+        currentXP += expValue;
+        if (currentXP >= nextLevelXP) {
+          currentLevel++;
+          levelUpdate = true;
+        }
+        goldCount += goldValue;
+        fill(255);
+        textBox = "You defeated a "+creatureType + "! You gain "+goldValue+ " gold! You gain "+expValue + " EXP!";
+        doDelay = true;
+        monsterDefeated = true;
+      } else {
+        monsterTurn();
       }
-      goldCount += goldValue;
-      fill(255);
-      textBox = "You defeated a "+creatureType + "! You gain "+goldValue+ " gold! You gain "+expValue + " EXP!";
-      doDelay = true;
-      monsterDefeated = true;
-    } else {
-      monsterTurn();
     }
-}
   }
   void item() {
-    if(monsterDefeated == false) {
-    if(potionCount <= 0) {
-    textBox = "You do not have any potions"
+    if (monsterDefeated == false && battleOver == false) {
+      if (potionCount <= 0) {
+        textBox = "You do not have any potions";
       } else {
-    textBox = "You have" + potionCount + "potions. Use a potion?"
+        textBox = "You have" + potionCount + "potions. Use a potion?";
       }
     }
   }
   void run() {
-    if(monsterDefeated == false) {
-    runValue = random(1, 100);
-    runChance = 50+agi-runBlock;
-    if (runValue < runChance) {
-      inBattle = false;
-    } else {
-      monsterTurn();
+    if (monsterDefeated == false && battleOver == false) {
+      runValue = random(1, 100);
+      runChance = 50+agi-runBlock;
+      if (runValue < runChance) {
+        inBattle = false;
+      } else {
+        monsterTurn();
       }
     }
   }
   void monsterTurn() {
-    tempDamageValue = damageValue + int(random(0.00001, 2.99999999999999999));
+    tempDamageValue = damageValue + int(random(0.00001, 2.99999999999999999)) - defense;
+    if (tempDamageValue <= 1) {
+      tempDamageValue = 1;
+    }
     hp -= tempDamageValue;
     textBox = "The " + creatureType + " dealt " + tempDamageValue + " damage to you.";
     if (hp <= 0) {
       textBox = "You Died. Score :" + currentXP;
-  doDelay = true;
+      doDelay = true;
     }
   }
 }
