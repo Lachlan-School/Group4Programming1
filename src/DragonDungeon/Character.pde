@@ -16,8 +16,8 @@ class Character {
     con = 5;
     damage = 5;
     defense = 2;
-    overallDamage = 5;
-    overallDefense = 5;
+    totalDamage = 5;
+    totalDefense = 5;
     tempIntX = x/32;
     tempIntY = y/32;
     tempIntY = tempIntY*32;
@@ -28,15 +28,15 @@ class Character {
     upTile = onTile -32;
     currentWeapon = 0;
     currentArmor = 0;
-    weapon = weaponEquipped[currentWeapon];
-    armor = armorEquipped[currentArmor];
+    weapon = "rustedDagger";
+    armor = "leatherTunic";
 
     p1=loadImage("CharacterS01.png");
   }
   //Member Method
   void display(boolean up, boolean down, boolean left, boolean right) {
     if (up == true) {
-      if (tileBiome[upTile] >= 5 && tileBiome[upTile] <= 17) {
+      if (tileBiome[upTile] >= 5 && tileBiome[upTile] <= 18) {
         print("movement failed");
       } else {
         y = y-32;
@@ -45,7 +45,7 @@ class Character {
         tileOn();
       }
     } else if (down == true) {
-      if (tileBiome[downTile] >= 5 && tileBiome[downTile] <= 17) {
+      if (tileBiome[downTile] >= 5 && tileBiome[downTile] <= 18) {
         print("movement failed");
       } else {
         y = y+32;
@@ -54,7 +54,7 @@ class Character {
         tileOn();
       }
     } else if (left == true) {
-      if (tileBiome[leftTile] >= 5 && tileBiome[leftTile] <= 17) {
+      if (tileBiome[leftTile] >= 5 && tileBiome[leftTile] <= 18) {
         print("movement failed");
       } else {
         x = x-32;
@@ -63,7 +63,7 @@ class Character {
         tileOn();
       }
     } else if (right == true) {
-      if (tileBiome[rightTile] >= 5 && tileBiome[rightTile] <= 17) {
+      if (tileBiome[rightTile] >= 5 && tileBiome[rightTile] <= 18) {
         print("movement failed");
       } else {
         x = x+32;
@@ -84,17 +84,19 @@ class Character {
     }
   }
   void statUpdate() {
-  if(levelUpdate == true) {
-   hpMax = hpMax + 10;
-    hp = hpMax;
-    str = str + 1;
-    agi = agi + 1;
-    con = con + 1;
-    damage = str;
-    defense = int(con/2);
-}
-  overallDamage = damage + (currentWeapon * 5);
-  overallDefense = defense + (currentArmor * 5);
+    if (levelUpdate == true) {
+      hpMax = hpMax + 10;
+      hp = hpMax;
+      str = str + 1;
+      agi = agi + 1;
+      con = con + 1;
+      damage = str;
+      defense = int(con/2);
+      nextLevelXP = int(nextLevelXP * 1.23) + nextLevelXP;
+      levelUpdate = false;
+    }
+    totalDamage = damage + (currentWeapon * 5);
+    totalDefense = defense + (currentArmor * 5);
   }
   void tileOn() {
     tempIntX = x/32;
@@ -111,16 +113,16 @@ class Character {
     print(" leftTile: " + leftTile);
     print(" rightTile: " + rightTile);
   }
-void weaponIncrease() {
-if(currentWeapon <= 5) {
-currentWeapon++;
-weapon = equippedWeapon[currentWeapon];
+  void weaponIncrease() {
+    if (currentWeapon <= 5) {
+      currentWeapon++;
+      weapon = weaponEquipped[currentWeapon];
+    }
   }
-}
-void armorIncrease() {
-if(currentArmor <= 5) {
-currentArmor++;
-armor = equippedArmor[currentArmor];
+  void armorIncrease() {
+    if (currentArmor <= 5) {
+      currentArmor++;
+      armor = armorEquipped[currentArmor];
+    }
   }
-}
 }
