@@ -1,3 +1,4 @@
+//James Jia & Lachlan Wayment
 class PlayerHUD {
   void display() {
     float boxW = 250;
