@@ -19,6 +19,6 @@ class PlayerHUD {
     text("Weapon: " + weapon + " (DMG: " + damage + ")", boxX + 13, 71);
     text("Armor: " + armor + " (DEF: " + defense + ")", boxX + 13, 94);
     text("Level: " + currentLevel, boxX + 13, 117);
-    text("Exp: " + currentXP + " Next Level At:" + nextLevelXP, boxX + 13, 140);
+    text("Exp: " + currentXP + " Next Level At: " + nextLevelXP, boxX + 13, 140);
   }
 }
