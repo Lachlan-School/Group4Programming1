@@ -1,4 +1,4 @@
-//Gaven Leef
+//Lachlan Wayment & Gaven Leef
 class Character {
   //Member Variables
   float MonsterEncounter;
