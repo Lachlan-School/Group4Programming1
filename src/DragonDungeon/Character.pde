@@ -1,4 +1,4 @@
-//Lachlan Wayment & Gaven Leef
+//Gaven Leef & Lachlan Wayment
 class Character {
   //Member Variables
   float MonsterEncounter;
@@ -92,7 +92,7 @@ class Character {
       con = con + 1;
       damage = str;
       defense = int(con/2);
-      nextLevelXP = int(nextLevelXP * 1.23) + nextLevelXP;
+      nextLevelXP = int(nextLevelXP * 1.1) + nextLevelXP + 15;
       levelUpdate = false;
     }
     totalDamage = damage + (currentWeapon * 5);
