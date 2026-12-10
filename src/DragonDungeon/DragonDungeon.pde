@@ -1,7 +1,7 @@
 float x, y, runValue, runChance, runBlock;
 String weapon, armor;
 int tileX, tileY, currentTile, str, agi, con, hp, hpMax, damage, totalDamage, defense, totalDefense, tileCheck, onTile, rightTile, leftTile, upTile, downTile, potionCount, goldCount, holdRandom, damageModifier, damageDealt, currentWeapon, currentArmor;
-boolean up, down, left, right, inBattle, decideMonster, mouseOverATK, mouseOverITEM, mouseOverRUN, mouseOverSTART, showShop, amDead, monsterDefeated, weaponUpdate, armorUpdate, levelUpdate, battleOver;
+boolean up, down, left, right, inBattle, decideMonster, mouseOverATK, mouseOverITEM, mouseOverRUN, mouseOverSTART, showShop, amDead, monsterDefeated, weaponUpdate, armorUpdate, levelUpdate, battleOver, buttonPressed;
 PImage attackButton, itemButton, runButton, startButton, shopkeeperSpriteOverworld, screenFire;
 char currentScreen = 'i';
 PFont Title, normal;
@@ -31,6 +31,7 @@ void setup() {
   inBattle = false;
   showShop = false;
   monsterDefeated = false;
+  buttonPressed = false;
   shopkeeperSpriteOverworld = loadImage("shopkeeperSpriteOverworld.png");
   //Setup the classes from other tabs, with a for loop to make all 736 of the tiles.
   Player = new Character();
@@ -73,7 +74,9 @@ void setup() {
     tileY = int(tileY);
     tileY *= 32;
     tileCheck = i-tileY;
-    if (i == 33) {
+    if (i == 673) {
+      tiles[i] = new Overworld(tileX, tileY, i, 19);
+    } else  if (i == 33) {
       tiles[i] = new Overworld(tileX, tileY, i, 18);
     } else if (tileCheck == 0 || tileCheck == 31 || tileY == 0 || tileY == 704) {
       //holdRandom = 1;
@@ -104,6 +107,7 @@ void draw() {
     currentScreen = 'i';
     amDead = false;
   }
+  tileCheck();
   //This code comes partially from the assignment "Bring your project to life.
   if (currentScreen == 'i') {
   } else {
@@ -125,11 +129,25 @@ void draw() {
   }
   updateEquipment();
   updateStatistics();
+  
 }
 void rebirth () {
   hp = hpMax;
   x=512;
   y=352;
+}
+void tileCheck () {
+  if (onTile == 673) {
+    tiles[377].tileForm =21;
+    tileBiome[377] = 21;
+    tiles[377].tileImage=loadImage("BeachCenter.png");
+    tiles[378].tileForm =21;
+    tileBiome[378] = 21;
+    tiles[378].tileImage=loadImage("BeachCenter.png");
+    tiles[673].tileForm =20;
+    tileBiome[673] = 20;
+    tiles[673].tileImage=loadImage("FloorSwitchDown.png");
+  }
 }
 void updateEquipment() {
   if (armorUpdate == true) {
