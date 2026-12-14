@@ -82,25 +82,25 @@ void setup() {
     tileY *= 32;
     tileCheck = i-tileY;
     if (i == 673) {
-      tiles[i] = new Overworld(tileX, tileY, i, 19, true);
+      tiles[i] = new Overworld(tileX, tileY, i, 19, true, 'n');
     } else  if (i == 33) {
-      tiles[i] = new Overworld(tileX, tileY, i, 18, false);
+      tiles[i] = new Overworld(tileX, tileY, i, 18, false, 'n');
     } else if (tileCheck == 0 || tileCheck == 31 || tileY == 0 || tileY == 704) {
-      tiles[i] = new Overworld(tileX, tileY, i, 7, false);
+      tiles[i] = new Overworld(tileX, tileY, i, 7, false, 'm');
       tileBiome[i] = 7;
     } else if (tileCheck == 25) {
-      tiles[i] = new Overworld(tileX, tileY, i, 16, false);
+      tiles[i] = new Overworld(tileX, tileY, i, 16, false, 'w');
       tileBiome[i] = 16;
     } else if (tileCheck == 26) {
-      tiles[i] = new Overworld(tileX, tileY, i, 12, false);
+      tiles[i] = new Overworld(tileX, tileY, i, 12, false, 'w');
       tileBiome[i] = 12;
     } else if (tileCheck >= 27 && tileCheck <= 30) {
-      tiles[i] = new Overworld(tileX, tileY, i, 2, true);
+      tiles[i] = new Overworld(tileX, tileY, i, 2, true, 'f');
       tileBiome[i] = 2;
     } else {
       holdRandom = 1;
       holdRandom = int(random(0, 1.99999999999));
-      tiles[i] = new Overworld(tileX, tileY, i, holdRandom);
+      tiles[i] = new Overworld(tileX, tileY, i, holdRandom, true, 'g');
       tileBiome[i] = 0;
     }
   }
