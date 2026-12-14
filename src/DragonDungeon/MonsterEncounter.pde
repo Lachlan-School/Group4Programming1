@@ -4,10 +4,10 @@ class MonsterEncounter {
   String creatureType, textBox;
   int health, expValue, goldValue, damageValue, tempDamageValue;
   float creatureIndex;
-  PImage  creatureImage, background;
+  PImage  creatureImage, Background;
   boolean haveRecievedRewards;
   MonsterEncounter() {
-    background = loadImage("background.png");
+    Background = loadImage("Background.png");
   }
   void display() {
     if (decideMonster == true) {
