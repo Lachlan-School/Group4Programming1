@@ -4,6 +4,7 @@ class Shopkeeper {
   PImage shopkeeper;
   PImage weapon;
   PImage armor;
+  PImage flippers;
   PImage potion;
   PImage buyButton;
   boolean showBuyButton = false;
@@ -18,6 +19,7 @@ class Shopkeeper {
     armor = loadImage("armor.png");
     potion = loadImage("potion.png");
     buyButton = loadImage("buyButton.png");
+    flippers = loadImage("Flippers.png");
     weaponPrice = 150;
     armorPrice = 150;
     potionPrice = 100;
@@ -29,7 +31,7 @@ class Shopkeeper {
     image(weapon, 400, 138, 150, 100);
     image(armor, 450, 180, 120, 120);
     image(potion, 350, 140, 60, 60);
-
+    
     drawBubble();
 
     if (showBuyButton) {
