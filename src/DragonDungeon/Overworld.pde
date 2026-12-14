@@ -5,6 +5,7 @@ class Overworld {
   int x, y, tileID, tileForm;
   PImage tileImage;
   String[] tileType = new String[23];
+  //This will let me set up all of the different images that the tiles will use.
   void loadTiles() {
     tileType[0] = "Grass01";
     tileType[1] = "Grass02";
