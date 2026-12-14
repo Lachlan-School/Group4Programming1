@@ -1,7 +1,7 @@
 float x, y, runValue, runChance, runBlock;
 String weapon, armor;
 int tileX, tileY, currentTile, str, agi, con, hp, hpMax, damage, totalDamage, defense, totalDefense, tileCheck, onTile, rightTile, leftTile, upTile, downTile, potionCount, goldCount, holdRandom, damageModifier, damageDealt, currentWeapon, currentArmor;
-boolean up, down, left, right, inBattle, decideMonster, mouseOverATK, mouseOverITEM, mouseOverRUN, mouseOverSTART, showShop, amDead, monsterDefeated, weaponUpdate, armorUpdate, levelUpdate, battleOver, buttonPressed;
+boolean up, down, left, right, inBattle, decideMonster, mouseOverATK, mouseOverITEM, mouseOverRUN, mouseOverSTART, showShop, amDead, monsterDefeated, weaponUpdate, armorUpdate, levelUpdate, battleOver, buttonPressed, showStatScreen;
 PImage attackButton, itemButton, runButton, startButton, shopkeeperSpriteOverworld, screenFire;
 char currentScreen = 'i';
 PFont Title, normal;
@@ -79,8 +79,6 @@ void setup() {
     } else  if (i == 33) {
       tiles[i] = new Overworld(tileX, tileY, i, 18);
     } else if (tileCheck == 0 || tileCheck == 31 || tileY == 0 || tileY == 704) {
-      //holdRandom = 1;
-      //int(random(1, 2.99999999999));
       tiles[i] = new Overworld(tileX, tileY, i, 7);
       tileBiome[i] = 7;
     } else if (tileCheck == 25) {
@@ -123,13 +121,13 @@ void draw() {
     drawShop();
   } else if (currentScreen == 'i') {
     drawStart();
-  }
+  } else if (currentScreen == 'f') {
+}
   if (currentScreen != 'i') {
     hud.display();
   }
   updateEquipment();
   updateStatistics();
-  
 }
 void rebirth () {
   hp = hpMax;
@@ -253,6 +251,12 @@ void keyPressed() {
   if (key == 's' || key == 'S') down = true;
   if (key == 'a' || key == 'A') left = true;
   if (key == 'd' || key == 'D') right = true;
+  if (key == 'f' || key == 'F') {
+    if (currentScreen == 'c' || currentScreen == 'f') {
+    showStatScreen = !showStatScreen;
+    currentScreen = 'f';
+    }
+  }
   if ((key == 'q' || key == 'Q') && inBattle == false && ((upTile == 33 )||( leftTile == 33))) {
     showShop = !showShop;
   }
