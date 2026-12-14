@@ -40,7 +40,7 @@ class Overworld {
     loadTiles();
   }
   //Constructor
-  Overworld(int x, int y, int tileID, int tileForm, boolean isPassable) {
+  Overworld(int x, int y, int tileID, int tileForm, boolean isPassable, char biome) {
     this.x = x;
     this.y = y;
     this.tileID = tileID;
