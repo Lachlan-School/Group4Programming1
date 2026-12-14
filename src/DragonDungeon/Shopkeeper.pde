@@ -1,6 +1,6 @@
 //James Jia
 class Shopkeeper {
-  PImage shop;
+  PImage Shop;
   PImage shopkeeper;
   PImage weapon;
   PImage armor;
@@ -8,12 +8,13 @@ class Shopkeeper {
   PImage potion;
   PImage buyButton;
   boolean showBuyButton = false;
+  boolean flippersVisible;
   String selectedItem = "";
   int itemPrice = 0;
   int weaponPrice, armorPrice, potionPrice;
 
   Shopkeeper() {
-    shop = loadImage("shop.png");
+    Shop = loadImage("Shop.png");
     shopkeeper = loadImage("shopkeeper.png");
     weapon = loadImage("weapon.png");
     armor = loadImage("armor.png");
@@ -26,12 +27,15 @@ class Shopkeeper {
   }
 
   void display() {
-    image(shop, 137, 137, width*1/2, height*1/2);
+    image(Shop, 137, 137);
     image(shopkeeper, 350, 213, 100, 100);
     image(weapon, 400, 138, 150, 100);
     image(armor, 450, 180, 120, 120);
     image(potion, 350, 140, 60, 60);
-    
+    if(flippersEquipped == false && switchPressed == true) {
+      image(flippers, 250, 180);
+      flippersVisible = true;
+}
     drawBubble();
 
     if (showBuyButton) {
@@ -68,7 +72,7 @@ class Shopkeeper {
       toggleItem("Weapon", weaponPrice);
     } else if (mouseX >= 450 && mouseX <= 570 && mouseY >= 210 && mouseY <= 300) {
       toggleItem("Armor", armorPrice);
-    }
+    } 
   }
   void buyItem() {
     if (goldCount >= itemPrice) {
