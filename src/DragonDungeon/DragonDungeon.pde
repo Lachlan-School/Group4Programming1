@@ -3,7 +3,7 @@ SoundFile hurt, win, lose, pressed;
 float x, y, runValue, runChance, runBlock;
 String weapon, armor;
 int tileX, tileY, currentTile, str, agi, con, hp, hpMax, damage, totalDamage, defense, totalDefense, tileCheck, onTile, rightTile, leftTile, upTile, downTile, potionCount, goldCount, holdRandom, damageModifier, damageDealt, currentWeapon, currentArmor;
-boolean up, down, left, right, inBattle, decideMonster, mouseOverATK, mouseOverITEM, mouseOverRUN, mouseOverSTART, showShop, amDead, monsterDefeated, weaponUpdate, armorUpdate, levelUpdate, battleOver, buttonPressed, showStatScreen, battlePause, stopBattle;
+boolean up, down, left, right, inBattle, decideMonster, mouseOverATK, mouseOverITEM, mouseOverRUN, mouseOverSTART, showShop, amDead, monsterDefeated, weaponUpdate, armorUpdate, levelUpdate, battleOver, buttonPressed, showStatScreen, battlePause, stopBattle, flippersEquipped, onSwitch, switchPressed;
 PImage attackButton, itemButton, runButton, startButton, shopkeeperSpriteOverworld, screenFire;
 char currentScreen = 'i';
 PFont Title, normal;
@@ -22,7 +22,6 @@ MonsterEncounter monster;
 Shopkeeper shopkeeper;
 PlayerHUD hud;
 Overworld[] tiles = new Overworld[736];
-
 void setup() {
   Title = createFont("AlexBrush.ttf", 150);
   normal = createFont("Roboto.ttf", 30);
@@ -34,6 +33,8 @@ void setup() {
   showShop = false;
   monsterDefeated = false;
   buttonPressed = false;
+  switchPressed = false;
+  onSwitch = false;
   hurt = new SoundFile(this, "DamageToEnemy.wav");
   win = new SoundFile(this, "YouWin.wav");
   pressed = new SoundFile(this, "PressButton.wav");
@@ -141,7 +142,10 @@ void rebirth () {
   y=352;
 }
 void tileCheck () {
-  if (onTile == 673) {
+  if (onTile == 673|| switchPressed == false) {
+    onSwitch == true
+  }
+  if (onSwitch == true) {
     tiles[377].tileForm =21;
     tileBiome[377] = 21;
     tiles[377].isPassable = true;
@@ -161,6 +165,7 @@ void tileCheck () {
     tiles[673].tileForm =20;
     tileBiome[673] = 20;
     tiles[673].tileImage=loadImage("FloorSwitchDown.png");
+    switchPressed == true;
   }
 }
 void updateEquipment() {
