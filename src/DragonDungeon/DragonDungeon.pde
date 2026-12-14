@@ -279,7 +279,6 @@ void mouseReleased() {
     }
   }
 }
-
 void keyPressed() {
   if (key == 'w' || key == 'W') up = true;
   if (key == 's' || key == 'S') down = true;
