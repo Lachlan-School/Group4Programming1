@@ -79,7 +79,7 @@ class MonsterEncounter {
     textSize(25);
     strokeWeight(20);
     fill(0);
-    text(textBox, 132, 430);
+    text(textBox, 145, 430);
   }
   void attack() {
     if (monsterDefeated == false && battleOver == false) {
@@ -95,12 +95,14 @@ class MonsterEncounter {
           levelUpdate = true;
         }
         goldCount += goldValue;
+        
+        win.play();
         fill(255);
         textBox = "You defeated a "+creatureType + "! You gain "+goldValue+ " gold! You gain "+expValue + " EXP!";
         doDelay = true;
         monsterDefeated = true;
       } else {
-        monsterTurn();
+        stopBattle = true;
       }
     }
   }
@@ -120,7 +122,8 @@ class MonsterEncounter {
       if (runValue < runChance) {
         inBattle = false;
       } else {
-        monsterTurn();
+        textBox = "You failed to run away";
+        stopBattle = true;
       }
     }
   }
@@ -130,6 +133,7 @@ class MonsterEncounter {
       tempDamageValue = 1;
     }
     hp -= tempDamageValue;
+    hurt.play();
     textBox = "The " + creatureType + " dealt " + tempDamageValue + " damage to you.";
     if (hp <= 0) {
       textBox = "You Died. Score :" + currentXP;
