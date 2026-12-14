@@ -21,10 +21,10 @@ James Jia
 Gaven Leef
 
 ## Controls
-Use the mouse to select buttons
-WASD to move
-press Q next to the shopkeeper to buy items
-Press F to show full stat screen.
+Use the mouse to select buttons                                                                                                      
+WASD to move                                                                                                                         
+press Q next to the shopkeeper to buy items                                                                                          
+Press F to show full stat screen.                                                                                                    
 ## Our Documentation
 
 Mock Up:
