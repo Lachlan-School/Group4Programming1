@@ -150,6 +150,14 @@ void tileCheck () {
     tileBiome[378] = 21;
     tiles[378].isPassable = true;
     tiles[378].tileImage=loadImage("BeachCenter.png");
+    tiles[345].tileForm = 25;
+    tileBiome[345] = 25;
+    tiles[346].tileForm = 26;
+    tileBiome[346] = 26;
+    tiles[409].tileForm = 23;
+    tileBiome[409] = 23;
+    tiles[410].tileForm = 24;
+    tileBiome[410] = 24;
     tiles[673].tileForm =20;
     tileBiome[673] = 20;
     tiles[673].tileImage=loadImage("FloorSwitchDown.png");
