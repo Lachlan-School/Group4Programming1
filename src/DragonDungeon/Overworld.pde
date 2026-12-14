@@ -4,7 +4,7 @@ class Overworld {
   //Member Variables
   int x, y, tileID, tileForm;
   PImage tileImage;
-  String[] tileType = new String[22];
+  String[] tileType = new String[23];
   void loadTiles() {
     tileType[0] = "Grass01";
     tileType[1] = "Grass02";
@@ -28,6 +28,7 @@ class Overworld {
     tileType[19] = "FloorSwitch01";
     tileType[20] = "FloorSwitchDown";
     tileType[21] = "BeachCenter";
+    tileType[22] = "OutOfBounds";
     
   }
   {
