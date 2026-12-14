@@ -1,7 +1,9 @@
+import processing.sound.*;
+SoundFile hurt, win, lose, pressed;
 float x, y, runValue, runChance, runBlock;
 String weapon, armor;
 int tileX, tileY, currentTile, str, agi, con, hp, hpMax, damage, totalDamage, defense, totalDefense, tileCheck, onTile, rightTile, leftTile, upTile, downTile, potionCount, goldCount, holdRandom, damageModifier, damageDealt, currentWeapon, currentArmor;
-boolean up, down, left, right, inBattle, decideMonster, mouseOverATK, mouseOverITEM, mouseOverRUN, mouseOverSTART, showShop, amDead, monsterDefeated, weaponUpdate, armorUpdate, levelUpdate, battleOver, buttonPressed, showStatScreen;
+boolean up, down, left, right, inBattle, decideMonster, mouseOverATK, mouseOverITEM, mouseOverRUN, mouseOverSTART, showShop, amDead, monsterDefeated, weaponUpdate, armorUpdate, levelUpdate, battleOver, buttonPressed, showStatScreen, battlePause, stopBattle;
 PImage attackButton, itemButton, runButton, startButton, shopkeeperSpriteOverworld, screenFire;
 char currentScreen = 'i';
 PFont Title, normal;
@@ -12,7 +14,7 @@ boolean doDelay = false;
 int[] tileBiome = new int[736];
 String[] weaponEquipped = new String[11];
 String[] armorEquipped = new String[10];
-Timer postBattle;
+Timer postBattle, attackBreak;
 //Call the classes, including Overworld as an array to spawn all 736 tiles.
 Character Player;
 button presser;
@@ -32,6 +34,9 @@ void setup() {
   showShop = false;
   monsterDefeated = false;
   buttonPressed = false;
+  hurt = new SoundFile(this, "DamageToEnemy.wav");
+  win = new SoundFile(this, "YouWin.wav");
+  pressed = new SoundFile(this, "PressButton.wav");
   shopkeeperSpriteOverworld = loadImage("shopkeeperSpriteOverworld.png");
   //Setup the classes from other tabs, with a for loop to make all 736 of the tiles.
   Player = new Character();
@@ -39,7 +44,8 @@ void setup() {
   monster = new MonsterEncounter();
   shopkeeper = new Shopkeeper();
   hud = new PlayerHUD();
-  postBattle = new Timer(750);
+  postBattle = new Timer(850);
+  attackBreak = new Timer(300);
   goldCount = 200;
   weaponEquipped[0] = "rustyDagger";
   weaponEquipped[1] = "ironDagger";
@@ -122,7 +128,7 @@ void draw() {
   } else if (currentScreen == 'i') {
     drawStart();
   } else if (currentScreen == 'f') {
-}
+  }
   if (currentScreen != 'i') {
     hud.display();
   }
@@ -188,6 +194,15 @@ void drawBattle() {
       amDead = true;
     }
   }
+  if (stopBattle == true) {
+    attackBreak.start();
+    stopBattle = false;
+    battlePause = true;
+  }
+  if (attackBreak.isFinished()) {
+    monster.monsterTurn();
+    battlePause = false;
+  }
 }
 void drawOverworld() {
   for (int i = 0; i<tiles.length; i++) {
@@ -231,16 +246,20 @@ void characterMove () {
 void mouseReleased() {
   if (currentScreen == 'i' && mouseOverSTART == true) {
     currentScreen = 'c';
+    pressed.play();
   } else if (currentScreen == 's') {
     shopkeeper.checkClick();
   } else if (currentScreen == 'b') {
-    if (battleOver == false) {
+    if (battleOver == false || battlePause == false) {
       if (mouseOverATK == true) {
         monster.attack();
+        pressed.play();
       } else if (mouseOverITEM == true) {
         monster.item();
+        pressed.play();
       } else if (mouseOverRUN == true) {
         monster.run();
+        pressed.play();
       }
     }
   }
@@ -253,8 +272,8 @@ void keyPressed() {
   if (key == 'd' || key == 'D') right = true;
   if (key == 'f' || key == 'F') {
     if (currentScreen == 'c' || currentScreen == 'f') {
-    showStatScreen = !showStatScreen;
-    currentScreen = 'f';
+      showStatScreen = !showStatScreen;
+      currentScreen = 'f';
     }
   }
   if ((key == 'q' || key == 'Q') && inBattle == false && ((upTile == 33 )||( leftTile == 33))) {
