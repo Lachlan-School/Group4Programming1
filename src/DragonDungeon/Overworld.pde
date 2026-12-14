@@ -45,6 +45,7 @@ class Overworld {
   void display() {
     image(tileImage, x, y);
     textSize(10);
-    text(tileID, x+10, y+10);
+    //A function to help us visualize which tile is which
+   // text(tileID, x+10, y+10);
   }
 }
