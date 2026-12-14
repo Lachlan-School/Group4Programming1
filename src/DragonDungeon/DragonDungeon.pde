@@ -81,20 +81,20 @@ void setup() {
     tileY *= 32;
     tileCheck = i-tileY;
     if (i == 673) {
-      tiles[i] = new Overworld(tileX, tileY, i, 19);
+      tiles[i] = new Overworld(tileX, tileY, i, 19, true);
     } else  if (i == 33) {
-      tiles[i] = new Overworld(tileX, tileY, i, 18);
+      tiles[i] = new Overworld(tileX, tileY, i, 18, false);
     } else if (tileCheck == 0 || tileCheck == 31 || tileY == 0 || tileY == 704) {
-      tiles[i] = new Overworld(tileX, tileY, i, 7);
+      tiles[i] = new Overworld(tileX, tileY, i, 7, false);
       tileBiome[i] = 7;
     } else if (tileCheck == 25) {
-      tiles[i] = new Overworld(tileX, tileY, i, 16);
+      tiles[i] = new Overworld(tileX, tileY, i, 16, false);
       tileBiome[i] = 16;
     } else if (tileCheck == 26) {
-      tiles[i] = new Overworld(tileX, tileY, i, 12);
+      tiles[i] = new Overworld(tileX, tileY, i, 12, false);
       tileBiome[i] = 12;
     } else if (tileCheck >= 27 && tileCheck <= 30) {
-      tiles[i] = new Overworld(tileX, tileY, i, 2);
+      tiles[i] = new Overworld(tileX, tileY, i, 2, true);
       tileBiome[i] = 2;
     } else {
       holdRandom = 1;
@@ -144,9 +144,11 @@ void tileCheck () {
   if (onTile == 673) {
     tiles[377].tileForm =21;
     tileBiome[377] = 21;
+    tiles[377].isPassable = true;
     tiles[377].tileImage=loadImage("BeachCenter.png");
     tiles[378].tileForm =21;
     tileBiome[378] = 21;
+    tiles[378].isPassable = true;
     tiles[378].tileImage=loadImage("BeachCenter.png");
     tiles[673].tileForm =20;
     tileBiome[673] = 20;
