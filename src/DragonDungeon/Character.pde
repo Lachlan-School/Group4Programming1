@@ -36,40 +36,40 @@ class Character {
   //Member Method
   void display(boolean up, boolean down, boolean left, boolean right) {
     if (up == true) {
-      if (tileBiome[upTile] >= 5 && tileBiome[upTile] <= 18) {
-        print("movement failed");
-      } else {
+      if (tiles[upTile].isPassable == true) {
         y = y-32;
         up = false;
         monsterSpawn();
         tileOn();
+      } else {
+        print("movement failed");
       }
     } else if (down == true) {
-      if (tileBiome[downTile] >= 5 && tileBiome[downTile] <= 18) {
-        print("movement failed");
-      } else {
+      if (tiles[downTile].isPassable == true) {
         y = y+32;
         down = false;
         monsterSpawn();
         tileOn();
+      } else {      
+        print("movement failed");
       }
     } else if (left == true) {
-      if (tileBiome[leftTile] >= 5 && tileBiome[leftTile] <= 18) {
-        print("movement failed");
-      } else {
+      if (tiles[leftTile].isPassable == true) {
         x = x-32;
         left = false;
         monsterSpawn();
         tileOn();
+      } else {
+        print("movement failed");
       }
     } else if (right == true) {
-      if (tileBiome[rightTile] >= 5 && tileBiome[rightTile] <= 18) {
-        print("movement failed");
-      } else {
+      if (tiles[rightTile].isPassable == true) {
         x = x+32;
         right = false;
         monsterSpawn();
         tileOn();
+      } else {
+        print("movement failed");
       }
     }
     fill(1, 20, 1);
