@@ -73,7 +73,7 @@ inBattle = false;
     image(creatureImage, 464, 352);
   }
   void battle() {
-    image(background, 137, 137, width*2/3, height*2/3);
+    image(Background, 137, 137);
     fill(255);
     strokeWeight(5);
     rect(139, 416, 676, 64);
