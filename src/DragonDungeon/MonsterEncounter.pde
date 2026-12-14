@@ -34,8 +34,7 @@ class MonsterEncounter {
           textBox = "You encountered a " + creatureType + "!";
           decideMonster = false;
         }
-      }
-      if (tileBiome[onTile] == 2 || tileBiome[onTile] == 3) {
+      } else if (tileBiome[onTile] == 2 || tileBiome[onTile] == 3) {
         if (creatureIndex <= 10) {
           creatureType = "MysteriousFae";
           health = 200;
@@ -64,7 +63,9 @@ class MonsterEncounter {
           decideMonster = false;
           runBlock =  30;
         }
-      }
+      } else {
+inBattle = false;
+}
     }
     battle();
     monsterDefeated = false;
