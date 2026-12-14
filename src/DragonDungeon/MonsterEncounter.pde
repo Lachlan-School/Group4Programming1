@@ -14,7 +14,7 @@ class MonsterEncounter {
       haveRecievedRewards = false;
       battleOver = false;
       creatureIndex = random(1, 100);
-      if (tileBiome[onTile] == 0 || tileBiome[onTile] == 1) {
+      if (tiles[onTile].biome = 'g') {
         if (creatureIndex <= 25) {
           creatureType = "RedSlime";
           health = 50;
@@ -34,7 +34,7 @@ class MonsterEncounter {
           textBox = "You encountered a " + creatureType + "!";
           decideMonster = false;
         }
-      } else if (tileBiome[onTile] == 2 || tileBiome[onTile] == 3) {
+      } else if (tiles[onTile].biome = 'f') {
         if (creatureIndex <= 10) {
           creatureType = "MysteriousFae";
           health = 200;
@@ -63,6 +63,44 @@ class MonsterEncounter {
           decideMonster = false;
           runBlock =  30;
         }
+      } else if (tiles[onTile].biome = 'w'){
+          if (creatureIndex <= 5) {
+          creatureType = "SeaSerpent";
+          health = 500;
+          expValue = 500;
+          runBlock =  100;
+          goldValue = 100;
+          damageValue = 38;
+          textBox = "You encountered a " + creatureType + "!";
+          decideMonster = false;
+        } else if (creatureIndex <= 25) {
+          creatureType = "Naiad";
+          health = 350;
+          expValue = 350;
+          runBlock =  70;
+          goldValue = 70;
+          damageValue = 32;
+          textBox = "You encountered a " + creatureType + "!";
+          decideMonster = false;
+        } else if (creatureIndex <= 65) {
+          creatureType = "WaterElemental";
+          health = 300;
+          expValue = 300;
+          runBlock =  60;
+          goldValue = 60;
+          damageValue = 27;
+          textBox = "You encountered a " + creatureType + "!";
+          decideMonster = false;
+        } else {
+          creatureType = "kelpie";
+          health = 175;
+          expValue = 180;
+          runBlock =  40;
+          goldValue = 60;
+          damageValue = 25;
+          textBox = "You encountered a " + creatureType + "!";
+          decideMonster = false;
+        } 
       } else {
 inBattle = false;
 }
