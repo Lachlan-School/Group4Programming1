@@ -2,9 +2,9 @@ import processing.sound.*;
 SoundFile hurt, win, lose, pressed;
 float x, y, runValue, runChance, runBlock;
 String weapon, armor;
-int tileX, tileY, currentTile, str, agi, con, hp, hpMax, damage, totalDamage, defense, totalDefense, tileCheck, onTile, rightTile, leftTile, upTile, downTile, potionCount, goldCount, holdRandom, damageModifier, damageDealt, currentWeapon, currentArmor;
-boolean up, down, left, right, inBattle, decideMonster, mouseOverATK, mouseOverITEM, mouseOverRUN, mouseOverSTART, showShop, amDead, monsterDefeated, weaponUpdate, armorUpdate, levelUpdate, battleOver, buttonPressed, showStatScreen, battlePause, stopBattle, flippersEquipped, onSwitch, switchPressed;
-PImage attackButton, itemButton, runButton, startButton, shopkeeperSpriteOverworld, screenFire;
+int tileX, tileY, currentTile, str, agi, con, hp, hpMax, damage, totalDamage, defense, totalDefense, tileCheck, onTile, rightTile, leftTile, upTile, downTile, potionCount, goldCount, holdRandom, damageModifier, damageDealt, currentWeapon, currentArmor, elementalsKilled;
+boolean up, down, left, right, inBattle, decideMonster, mouseOverATK, mouseOverITEM, mouseOverRUN, mouseOverSTART, showShop, amDead, monsterDefeated, weaponUpdate, armorUpdate, levelUpdate, battleOver, buttonPressed, showStatScreen, mouseOverLOAD, battlePause, stopBattle, flippersEquipped, onSwitch, switchDown, switchPressed, overSave;
+PImage attackButton, itemButton, runButton, startButton, shopkeeperSpriteOverworld, screenFire, loadButton, saveButton;
 char currentScreen = 'i';
 PFont Title, normal;
 int currentXP = 0;
@@ -46,7 +46,7 @@ void setup() {
   shopkeeper = new Shopkeeper();
   hud = new PlayerHUD();
   postBattle = new Timer(850);
-  attackBreak = new Timer(300);
+  attackBreak = new Timer(100);
   goldCount = 200;
   weaponEquipped[0] = "rustyDagger";
   weaponEquipped[1] = "ironDagger";
@@ -129,6 +129,8 @@ void draw() {
   } else if (currentScreen == 'i') {
     drawStart();
   } else if (currentScreen == 'f') {
+  } else if (currentScreen == 'd') {
+    saveGame();
   }
   if (currentScreen != 'i') {
     hud.display();
@@ -142,30 +144,34 @@ void rebirth () {
   y=352;
 }
 void tileCheck () {
-  if (onTile == 673|| switchPressed == false) {
-    onSwitch == true
-  }
-  if (onSwitch == true) {
+  if (onTile == 673 && switchPressed == false || switchDown == true) {
     tiles[377].tileForm =21;
     tileBiome[377] = 21;
     tiles[377].isPassable = true;
+    tiles[377].biome = 'n';
     tiles[377].tileImage=loadImage("BeachCenter.png");
     tiles[378].tileForm =21;
     tileBiome[378] = 21;
     tiles[378].isPassable = true;
+    tiles[377].biome = 'n';
     tiles[378].tileImage=loadImage("BeachCenter.png");
     tiles[345].tileForm = 25;
     tileBiome[345] = 25;
+    tiles[345].tileImage=loadImage("BeachSW.png");
     tiles[346].tileForm = 26;
     tileBiome[346] = 26;
+    tiles[346].tileImage=loadImage("BeachSE.png");
     tiles[409].tileForm = 23;
     tileBiome[409] = 23;
+    tiles[409].tileImage=loadImage("BeachNW.png");
     tiles[410].tileForm = 24;
     tileBiome[410] = 24;
+    tiles[410].tileImage=loadImage("BeachNE.png");
     tiles[673].tileForm =20;
     tileBiome[673] = 20;
     tiles[673].tileImage=loadImage("FloorSwitchDown.png");
-    switchPressed == true;
+    switchPressed = true;
+    switchDown = false;
   }
 }
 void updateEquipment() {
@@ -182,7 +188,8 @@ void updateStatistics() {
   Player.statUpdate();
 }
 void decideScreen() {
-  if (currentScreen == 'i') {
+  if (currentScreen == 'd') {
+  } else    if (currentScreen == 'i') {
   } else if (showShop == true) {
     currentScreen = 's';
   } else if (inBattle == true) {
@@ -234,13 +241,12 @@ void drawStart() {
   fill(255);
   textFont(Title);
   mouseOverStart(mouseX, mouseY);
+  mouseOverLoad(mouseX, mouseY);
   text("Dragon Dungeon", 50, 100);
   textFont(normal);
   textSize(50);
-  text("Buttons:", 50, 200);
-  text("WASD to move", 50, 250);
-  text("Press Q next to the shopkeeper to buy stuff", 50, 300);
   image(startButton, 384, 512);
+  image(loadButton, 384, 256);
 }
 void mouseOverStart (float tempX, float tempY) {
   if (tempX >= 384 && tempX <= 640 && tempY >= 512 && tempY <= 640) {
@@ -251,6 +257,15 @@ void mouseOverStart (float tempX, float tempY) {
     mouseOverSTART = false;
   }
 }
+void mouseOverLoad (float tempX, float tempY) {
+  if (tempX >= 384 && tempX <= 640 && tempY >= 256 && tempY <= 384) {
+    loadButton = loadImage("loadButtonDown.png");
+    mouseOverLOAD = true;
+  } else {
+    loadButton = loadImage("LoadButton.png");
+    mouseOverLOAD = false;
+  }
+}
 void characterMove () {
   Player.display(up, down, left, right);
   up = false;
@@ -258,12 +273,31 @@ void characterMove () {
   left = false;
   right = false;
 }
+void mouseOverSave (float tempX, float tempY) {
+  if (tempX>= 384 && tempX <= 640 && tempY >= 200 && tempY <= 328) {
+    saveButton = loadImage("saveButtonDown.png");
+    overSave = true;
+  } else {
+    saveButton = loadImage("SaveButton.png");
+    overSave = false;
+  }
+}
+void saveGame () {
+  image(saveButton, 384, 200);
+  mouseOverSave(mouseX, mouseY);
+}
 void mouseReleased() {
   if (currentScreen == 'i' && mouseOverSTART == true) {
     currentScreen = 'c';
     pressed.play();
+  } else if (currentScreen == 'i' && mouseOverLOAD == true) {
+    loadFiles();
   } else if (currentScreen == 's') {
     shopkeeper.checkClick();
+  } else if (overSave == true && currentScreen == 'd') {
+    String[] save = {"" + hpMax, ""+ str, ""+agi, ""+con, ""+damage, ""+defense, weapon, armor, ""+currentXP, ""+currentLevel, "" + nextLevelXP, ""+goldCount, ""+elementalsKilled, ""+currentWeapon, ""+currentArmor, ""+switchPressed, ""+totalDefense, ""+totalDamage};
+    saveStrings("save.txt", save);
+    print("game saved");
   } else if (currentScreen == 'b') {
     if (battleOver == false || battlePause == false) {
       if (mouseOverATK == true) {
@@ -279,18 +313,52 @@ void mouseReleased() {
     }
   }
 }
-void keyPressed() {
-  if (key == 'w' || key == 'W') up = true;
-  if (key == 's' || key == 'S') down = true;
-  if (key == 'a' || key == 'A') left = true;
-  if (key == 'd' || key == 'D') right = true;
-  if (key == 'f' || key == 'F') {
-    if (currentScreen == 'c' || currentScreen == 'f') {
-      showStatScreen = !showStatScreen;
-      currentScreen = 'f';
-    }
+void loadFiles() {
+  String[] load = loadStrings("save.txt");
+  hpMax = int(load[0]);
+  hp = hpMax;
+  str = int(load[1]);
+  agi = int(load[2]);
+  con = int(load[3]);
+  damage = int(load[4]);
+  defense = int(load[5]);
+  weapon = load[6];
+  armor = load[7];
+  currentXP = int(load[8]);
+  currentLevel = int(load[9]);
+  nextLevelXP = int(load[10]);
+  goldCount = int(load[11]);
+  elementalsKilled = int(load[12]);
+  currentWeapon = int(load[13]);
+  currentArmor = int(load[14]);
+  if (load[15] == "true") {
+    switchDown = true;    
   }
-  if ((key == 'q' || key == 'Q') && inBattle == false && ((upTile == 33 )||( leftTile == 33))) {
-    showShop = !showShop;
+  totalDefense = int(load[16]);
+  totalDamage = int(load[17]);
+  print(" Load Successful ");
+}
+void keyPressed() {
+  if (inBattle == false) {
+    if (key == 'w' || key == 'W') up = true;
+    if (key == 's' || key == 'S') down = true;
+    if (key == 'a' || key == 'A') left = true;
+    if (key == 'd' || key == 'D') right = true;
+    if (key == 'f' || key == 'F') {
+      if (currentScreen == 'c' || currentScreen == 'f') {
+        showStatScreen = !showStatScreen;
+        currentScreen = 'f';
+      }
+    }
+    if (key == 'l') {
+      if (currentScreen == 'd') {
+        currentScreen = 'c';
+      } else {
+        currentScreen = 'd';
+      }
+    }
+    if ((key == 'q' || key == 'Q') && inBattle == false && ((upTile == 33 )||( leftTile == 33))) {
+      showShop = !showShop;
+    }
   }
 }
