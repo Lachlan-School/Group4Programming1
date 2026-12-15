@@ -121,8 +121,11 @@ void draw() {
   } else {
     drawOverworld();
   }
-  //background.play();
-  //background.loop(); 
+if (background.isPlaying == true) {
+} else {
+  background.play();
+  background.loop(); 
+}
   decideScreen();
   if (currentScreen == 'c') {
     characterMove();
