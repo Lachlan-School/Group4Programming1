@@ -3,6 +3,8 @@
 class Overworld {
   //Member Variables
   int x, y, tileID, tileForm;
+  boolean isPassable;
+  char biome;
   PImage tileImage;
   String[] tileType = new String[27];
   //This will let me set up all of the different images that the tiles will use.
@@ -34,7 +36,6 @@ class Overworld {
     tileType[24] = "BeachNE";
     tileType[25] = "BeachSW";
     tileType[26] = "BeachSE";
-    
   }
   {
     loadTiles();
@@ -45,6 +46,8 @@ class Overworld {
     this.y = y;
     this.tileID = tileID;
     this.tileForm = tileForm;
+    this.isPassable = isPassable;
+    this.biome = biome;
     tileImage=loadImage(tileType[tileForm] + ".png");
   }
   //Member Method
@@ -52,6 +55,6 @@ class Overworld {
     image(tileImage, x, y);
     textSize(10);
     //A function to help us visualize which tile is which
-   // text(tileID, x+10, y+10);
+    //text(tileID, x+10, y+10);
   }
 }
