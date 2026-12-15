@@ -46,7 +46,7 @@ void setup() {
   shopkeeper = new Shopkeeper();
   hud = new PlayerHUD();
   postBattle = new Timer(850);
-  attackBreak = new Timer(250);
+  attackBreak = new Timer(300);
   goldCount = 200;
   weaponEquipped[0] = "rustyDagger";
   weaponEquipped[1] = "ironDagger";
@@ -245,11 +245,11 @@ void drawStart() {
   text("Dragon Dungeon", 50, 100);
   textFont(normal);
   textSize(50);
-  image(startButton, 384, 512);
-  image(loadButton, 384, 256);
+  image(loadButton, 384, 512);
+  image(startButton, 384, 256);
 }
 void mouseOverStart (float tempX, float tempY) {
-  if (tempX >= 384 && tempX <= 640 && tempY >= 512 && tempY <= 640) {
+  if (tempX >= 384 && tempX <= 640 && tempY >= 256 && tempY <= 384) {
     startButton = loadImage("startButtonDown.png");
     mouseOverSTART = true;
   } else {
@@ -258,7 +258,7 @@ void mouseOverStart (float tempX, float tempY) {
   }
 }
 void mouseOverLoad (float tempX, float tempY) {
-  if (tempX >= 384 && tempX <= 640 && tempY >= 256 && tempY <= 384) {
+  if (tempX >= 384 && tempX <= 640 && tempY >= 512 && tempY <= 640) {
     loadButton = loadImage("loadButtonDown.png");
     mouseOverLOAD = true;
   } else {
