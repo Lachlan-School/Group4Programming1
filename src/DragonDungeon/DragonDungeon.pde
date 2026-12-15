@@ -122,9 +122,11 @@ void draw() {
     drawOverworld();
   }
 if (background.isPlaying == true) {
-} else {
+} else if (currentScreen != 'b' || currentScreen != 'i') {
   background.play();
   background.loop(); 
+} else {
+background.pause();
 }
   decideScreen();
   if (currentScreen == 'c') {
