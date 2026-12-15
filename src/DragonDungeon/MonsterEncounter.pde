@@ -35,7 +35,16 @@ class MonsterEncounter {
           decideMonster = false;
         }
       } else if (tiles[onTile].biome = 'f') {
-        if (creatureIndex <= 10) {
+        if (creatureIndex = 10) {
+          creatureType = "WaterElemental";
+          health = 300;
+          expValue = 300;
+          runBlock =  60;
+          goldValue = 60;
+          damageValue = 27;
+          textBox = "You encountered a " + creatureType + "!";
+          decideMonster = false;
+        } else if (creatureIndex <= 20) {
           creatureType = "MysteriousFae";
           health = 200;
           expValue = 200;
@@ -44,7 +53,7 @@ class MonsterEncounter {
           damageValue = 22;
           textBox = "You encountered a " + creatureType + "!";
           decideMonster = false;
-        } else if (creatureIndex <= 50) {
+        } else if (creatureIndex <= 65) {
           creatureType = "DemonicSprite";
           health = 150;
           expValue = 150;
@@ -64,7 +73,7 @@ class MonsterEncounter {
           runBlock =  30;
         }
       } else if (tiles[onTile].biome = 'w'){
-          if (creatureIndex <= 5) {
+          if (creatureIndex <= 10) {
           creatureType = "SeaSerpent";
           health = 500;
           expValue = 500;
@@ -73,7 +82,7 @@ class MonsterEncounter {
           damageValue = 38;
           textBox = "You encountered a " + creatureType + "!";
           decideMonster = false;
-        } else if (creatureIndex <= 25) {
+        } else if (creatureIndex <= 40) {
           creatureType = "Naiad";
           health = 350;
           expValue = 350;
@@ -82,22 +91,13 @@ class MonsterEncounter {
           damageValue = 32;
           textBox = "You encountered a " + creatureType + "!";
           decideMonster = false;
-        } else if (creatureIndex <= 65) {
+        } else {
           creatureType = "WaterElemental";
           health = 300;
           expValue = 300;
           runBlock =  60;
           goldValue = 60;
           damageValue = 27;
-          textBox = "You encountered a " + creatureType + "!";
-          decideMonster = false;
-        } else {
-          creatureType = "kelpie";
-          health = 175;
-          expValue = 180;
-          runBlock =  40;
-          goldValue = 60;
-          damageValue = 25;
           textBox = "You encountered a " + creatureType + "!";
           decideMonster = false;
         } 
