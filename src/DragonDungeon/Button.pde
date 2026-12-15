@@ -7,6 +7,8 @@ class button {
     itemButton = loadImage("itemButton.png");
     runButton = loadImage("runButton.png");
     startButton = loadImage("startButton.png");
+    saveButton = loadImage("SaveButton.png");
+    loadButton = loadImage("LoadButton.png");
   }
   void display() {
 
