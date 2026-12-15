@@ -1,5 +1,5 @@
 import processing.sound.*;
-SoundFile hurt, win, lose, pressed;
+SoundFile hurt, win, lose, pressed, background;
 float x, y, runValue, runChance, runBlock;
 String weapon, armor;
 int tileX, tileY, currentTile, str, agi, con, hp, hpMax, damage, totalDamage, defense, totalDefense, tileCheck, onTile, rightTile, leftTile, upTile, downTile, potionCount, goldCount, holdRandom, damageModifier, damageDealt, currentWeapon, currentArmor, elementalsKilled;
@@ -38,6 +38,8 @@ void setup() {
   hurt = new SoundFile(this, "DamageToEnemy.wav");
   win = new SoundFile(this, "YouWin.wav");
   pressed = new SoundFile(this, "PressButton.wav");
+  background = new SoundFile(this, "River.mp3");
+  
   shopkeeperSpriteOverworld = loadImage("shopkeeperSpriteOverworld.png");
   //Setup the classes from other tabs, with a for loop to make all 736 of the tiles.
   Player = new Character();
@@ -118,6 +120,8 @@ void draw() {
   } else {
     drawOverworld();
   }
+  //background.play();
+  //background.loop(); 
   decideScreen();
   if (currentScreen == 'c') {
     characterMove();
@@ -189,7 +193,7 @@ void updateStatistics() {
 }
 void decideScreen() {
   if (currentScreen == 'd') {
-  } else    if (currentScreen == 'i') {
+  } else if (currentScreen == 'i') {
   } else if (showShop == true) {
     currentScreen = 's';
   } else if (inBattle == true) {
@@ -289,7 +293,6 @@ void saveGame () {
 void mouseReleased() {
   if (currentScreen == 'i' && mouseOverSTART == true) {
     currentScreen = 'c';
-    pressed.play();
   } else if (currentScreen == 'i' && mouseOverLOAD == true) {
     loadFiles();
   } else if (currentScreen == 's') {
