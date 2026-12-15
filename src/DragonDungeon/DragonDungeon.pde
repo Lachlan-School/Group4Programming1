@@ -113,6 +113,7 @@ void draw() {
   if (amDead == true) {
     currentScreen = 'i';
     amDead = false;
+    rebirth();
   }
   tileCheck();
   //This code comes partially from the assignment "Bring your project to life.
@@ -293,14 +294,17 @@ void saveGame () {
 void mouseReleased() {
   if (currentScreen == 'i' && mouseOverSTART == true) {
     currentScreen = 'c';
+    pressed.play();
   } else if (currentScreen == 'i' && mouseOverLOAD == true) {
     loadFiles();
+    pressed.play();
   } else if (currentScreen == 's') {
     shopkeeper.checkClick();
   } else if (overSave == true && currentScreen == 'd') {
     String[] save = {"" + hpMax, ""+ str, ""+agi, ""+con, ""+damage, ""+defense, weapon, armor, ""+currentXP, ""+currentLevel, "" + nextLevelXP, ""+goldCount, ""+elementalsKilled, ""+currentWeapon, ""+currentArmor, ""+switchPressed, ""+totalDefense, ""+totalDamage};
     saveStrings("save.txt", save);
     print("game saved");
+    pressed.play();
   } else if (currentScreen == 'b') {
     if (battleOver == false || battlePause == false) {
       if (mouseOverATK == true) {
