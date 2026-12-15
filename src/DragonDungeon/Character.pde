@@ -14,7 +14,7 @@ class Character {
     str = 5;
     agi = 5;
     con = 5;
-    damage = 5;
+    damage = str;
     defense = 2;
     totalDamage = 5;
     totalDefense = 5;
@@ -36,7 +36,7 @@ class Character {
   //Member Method
   void display(boolean up, boolean down, boolean left, boolean right) {
     if (up == true) {
-      if (tiles[upTile].isPassable == true) {
+      if (tiles[upTile].isPassable == true || tiles[upTile].biome == 'w' && flippersEquipped==true) {
         y = y-32;
         up = false;
         monsterSpawn();
@@ -45,16 +45,16 @@ class Character {
         print("movement failed");
       }
     } else if (down == true) {
-      if (tiles[downTile].isPassable == true) {
+      if (tiles[downTile].isPassable == true|| tiles[downTile].biome == 'w' && flippersEquipped==true) {
         y = y+32;
         down = false;
         monsterSpawn();
         tileOn();
-      } else {      
+      } else {
         print("movement failed");
       }
     } else if (left == true) {
-      if (tiles[leftTile].isPassable == true) {
+      if (tiles[leftTile].isPassable == true|| tiles[leftTile].biome == 'w' && flippersEquipped==true) {
         x = x-32;
         left = false;
         monsterSpawn();
@@ -63,7 +63,7 @@ class Character {
         print("movement failed");
       }
     } else if (right == true) {
-      if (tiles[rightTile].isPassable == true) {
+      if (tiles[rightTile].isPassable == true|| tiles[rightTile].biome == 'w' && flippersEquipped==true) {
         x = x+32;
         right = false;
         monsterSpawn();
@@ -78,7 +78,10 @@ class Character {
   }
   void monsterSpawn() {
     MonsterEncounter = random(1, 100);
-    if (MonsterEncounter <= 5) {
+    if (tiles[onTile].biome != 'w' && tiles[onTile].biome != 'g' &&tiles[onTile].biome != 'f' ){
+      inBattle = false;
+      decideMonster = false;
+      } else if (MonsterEncounter <= 5) {
       inBattle = true;
       decideMonster = true;
     }
