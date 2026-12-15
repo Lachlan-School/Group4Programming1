@@ -1,10 +1,10 @@
 //Lachlan Wayment
 
-class newScreen {
+class NewScreen {
 
 {}
 
-newScreen(int tileShift) {}
+NewScreen(int tileShift) {}
 for (int i = 0; i<tiles.length; i++) {
 if (tileShift == 0) {
 tileX = i;
@@ -69,5 +69,12 @@ tileX = i;
       tiles[i].tileImage=loadImage(tileType[overworld.tileForm] + ".png");
       tileBiome[i] = 0;
     }
-  }
+  } else if (tileShift == 1) {
+      tiles[i].tileForm = 22;
+      tiles[i].isPassable = false;
+      tiles[i].biome = 'n';
+      tiles[i].tileImage=loadImage(tileType[overworld.tileForm] + ".png");
+      tileBiome[i] = 22;
+    }
+    }
 }
