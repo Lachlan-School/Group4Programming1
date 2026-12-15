@@ -18,6 +18,7 @@ String[] armorEquipped = new String[10];
 Timer postBattle, attackBreak;
 //Call the classes, including Overworld as an array to spawn all 736 tiles.
 Character Player;
+NewScreen Updater;
 button presser;
 MonsterEncounter monster;
 Shopkeeper shopkeeper;
@@ -44,6 +45,7 @@ void setup() {
   //Setup the classes from other tabs, with a for loop to make all 736 of the tiles.
   Player = new Character();
   presser = new button();
+  Updater = new NewScreen();
   monster = new MonsterEncounter();
   shopkeeper = new Shopkeeper();
   hud = new PlayerHUD();
@@ -203,13 +205,7 @@ void updateStatistics() {
   Player.statUpdate();
 }
 void overworldShift() {
- for (int i = 0; i<tiles.length; i++) {
-if (screenShift == 0) {
-
-}
-tiles[i]
-
-}
+ Updater(screenShift);
 }
 void decideScreen() {
   if (currentScreen == 'd') {
