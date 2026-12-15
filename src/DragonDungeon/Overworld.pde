@@ -6,7 +6,7 @@ class Overworld {
   boolean isPassable;
   char biome;
   PImage tileImage;
-  String[] tileType = new String[27];
+  String[] tileType = new String[28];
   //This will let me set up all of the different images that the tiles will use.
   void loadTiles() {
     tileType[0] = "Grass01";
@@ -36,6 +36,7 @@ class Overworld {
     tileType[24] = "BeachNE";
     tileType[25] = "BeachSW";
     tileType[26] = "BeachSE";
+    tileType[27] = "Stairs";
   }
   {
     loadTiles();
