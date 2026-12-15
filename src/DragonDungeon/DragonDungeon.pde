@@ -46,7 +46,7 @@ void setup() {
   shopkeeper = new Shopkeeper();
   hud = new PlayerHUD();
   postBattle = new Timer(850);
-  attackBreak = new Timer(100);
+  attackBreak = new Timer(250);
   goldCount = 200;
   weaponEquipped[0] = "rustyDagger";
   weaponEquipped[1] = "ironDagger";
