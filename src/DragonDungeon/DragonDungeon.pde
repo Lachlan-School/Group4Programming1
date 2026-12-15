@@ -6,6 +6,7 @@ int tileX, tileY, currentTile, str, agi, con, hp, hpMax, damage, totalDamage, de
 boolean up, down, left, right, inBattle, decideMonster, mouseOverATK, mouseOverITEM, mouseOverRUN, mouseOverSTART, showShop, amDead, monsterDefeated, weaponUpdate, armorUpdate, levelUpdate, battleOver, buttonPressed, showStatScreen, mouseOverLOAD, battlePause, stopBattle, flippersEquipped, onSwitch, switchDown, switchPressed, overSave;
 PImage attackButton, itemButton, runButton, startButton, shopkeeperSpriteOverworld, screenFire, loadButton, saveButton;
 char currentScreen = 'i';
+int screenShift = 0;
 PFont Title, normal;
 int currentXP = 0;
 int nextLevelXP = 100;
@@ -39,7 +40,6 @@ void setup() {
   win = new SoundFile(this, "YouWin.wav");
   pressed = new SoundFile(this, "PressButton.wav");
   background = new SoundFile(this, "River.mp3");
-  
   shopkeeperSpriteOverworld = loadImage("shopkeeperSpriteOverworld.png");
   //Setup the classes from other tabs, with a for loop to make all 736 of the tiles.
   Player = new Character();
@@ -85,8 +85,13 @@ void setup() {
     tileCheck = i-tileY;
     if (i == 673) {
       tiles[i] = new Overworld(tileX, tileY, i, 19, true, 'n');
+      tileBiome[i] = 19;  
     } else  if (i == 33) {
       tiles[i] = new Overworld(tileX, tileY, i, 18, false, 'n');
+      tileBiome[i] = 18;
+    } else  if (i == 62) {
+      tiles[i] = new Overworld(tileX, tileY, i, 27, true, 'n');
+      tileBiome[i] = 27;
     } else if (tileCheck == 0 || tileCheck == 31 || tileY == 0 || tileY == 704) {
       tiles[i] = new Overworld(tileX, tileY, i, 7, false, 'm');
       tileBiome[i] = 7;
@@ -196,6 +201,15 @@ void updateEquipment() {
 }
 void updateStatistics() {
   Player.statUpdate();
+}
+void overworldShift() {
+ for (int i = 0; i<tiles.length; i++) {
+if (screenShift == 0) {
+
+}
+tiles[i]
+
+}
 }
 void decideScreen() {
   if (currentScreen == 'd') {
