@@ -14,7 +14,7 @@ class MonsterEncounter {
       haveRecievedRewards = false;
       battleOver = false;
       creatureIndex = random(1, 100);
-      if (tiles[onTile].biome = 'g') {
+      if (tiles[onTile].biome == 'g') {
         if (creatureIndex <= 25) {
           creatureType = "RedSlime";
           health = 50;
@@ -22,7 +22,6 @@ class MonsterEncounter {
           runBlock =  20;
           goldValue = 5;
           damageValue = 5;
-          textBox = "You encountered a " + creatureType + "!";
           decideMonster = false;
         } else {
           creatureType = "BlueSlime";
@@ -31,65 +30,58 @@ class MonsterEncounter {
           runBlock =  10;
           goldValue = 2;
           damageValue = 3;
-          textBox = "You encountered a " + creatureType + "!";
           decideMonster = false;
         }
-      } else if (tiles[onTile].biome = 'f') {
-        if (creatureIndex = 10) {
+      } else if (tiles[onTile].biome == 'f') {
+        if (creatureIndex <= 20) {
           creatureType = "WaterElemental";
           health = 300;
           expValue = 300;
           runBlock =  60;
           goldValue = 60;
           damageValue = 27;
-          textBox = "You encountered a " + creatureType + "!";
           decideMonster = false;
-        } else if (creatureIndex <= 20) {
+        } else if (creatureIndex <= 40) {
           creatureType = "MysteriousFae";
           health = 200;
           expValue = 200;
           runBlock =  50;
           goldValue = 50;
           damageValue = 22;
-          textBox = "You encountered a " + creatureType + "!";
           decideMonster = false;
-        } else if (creatureIndex <= 65) {
+        } else if (creatureIndex <= 70) {
           creatureType = "DemonicSprite";
           health = 150;
           expValue = 150;
           runBlock =  40;
           goldValue = 30;
           damageValue = 17;
-          textBox = "You encountered a " + creatureType + "!";
           decideMonster = false;
         } else {
           creatureType = "Gryphon";
-          health = 125;
-          expValue = 150;
+          health = 100;
+          expValue = 100;
           goldValue = 10;
           damageValue = 12;
-          textBox = "You encountered a " + creatureType + "!";
           decideMonster = false;
           runBlock =  30;
         }
-      } else if (tiles[onTile].biome = 'w'){
-          if (creatureIndex <= 10) {
-          creatureType = "SeaSerpent";
+      } else if (tiles[onTile].biome == 'w') {
+        if (creatureIndex <= 10) {
+          creatureType = "Naiad";
           health = 500;
           expValue = 500;
           runBlock =  100;
           goldValue = 100;
           damageValue = 38;
-          textBox = "You encountered a " + creatureType + "!";
           decideMonster = false;
         } else if (creatureIndex <= 40) {
-          creatureType = "Naiad";
+          creatureType = "SeaSerpent";
           health = 350;
           expValue = 350;
           runBlock =  70;
           goldValue = 70;
           damageValue = 32;
-          textBox = "You encountered a " + creatureType + "!";
           decideMonster = false;
         } else {
           creatureType = "WaterElemental";
@@ -98,43 +90,51 @@ class MonsterEncounter {
           runBlock =  60;
           goldValue = 60;
           damageValue = 27;
-          textBox = "You encountered a " + creatureType + "!";
           decideMonster = false;
-        } 
-      } else {
-inBattle = false;
-}
+        }
+      }
+      creatureImage = loadImage(creatureType + ".png");
+      textBox = "You encountered a " + creatureType + "!";
     }
     battle();
     monsterDefeated = false;
-    creatureImage = loadImage(creatureType + ".png");
-    image(creatureImage, 464, 352);
+
+    if (creatureType == "Naiad" || creatureType == "WaterElemental" || creatureType == "SeaSerpent" ) {
+      image(creatureImage, 400, 150);
+    } else {
+      image(creatureImage, 464, 352);
+    }
   }
+
   void battle() {
-    image(Background, 137, 137);
+    image(Background, 50, 50);
     fill(255);
     strokeWeight(5);
-    rect(139, 416, 676, 64);
+    rect(49, 416, 900, 64);
     textSize(25);
     strokeWeight(20);
     fill(0);
-    text(textBox, 145, 430);
+    text(textBox, 65, 430);
   }
   void attack() {
-    if (monsterDefeated == false && battleOver == false) {
+    if (monsterDefeated == false && battleOver == false && stopBattle == false && battlePause == false) {
       damageModifier = int(random(1, 2.9999999));
-      health-=damage + damageModifier;
-      damageDealt = damage + damageModifier;
-      textBox = "You dealt " + damage + " damage to the " +creatureType + "!";
+      health-=totalDamage + damageModifier;
+      damageDealt = totalDamage + damageModifier;
+      textBox = "You dealt " + damageDealt + " damage to the " +creatureType + "!";
       if (health <= 0 && haveRecievedRewards == false) {
         battleOver = true;
+        if (creatureType == "WaterElemental") {
+          elementalsKilled = elementalsKilled + 1;
+        }
         currentXP += expValue;
         if (currentXP >= nextLevelXP) {
           currentLevel++;
           levelUpdate = true;
+          
         }
         goldCount += goldValue;
-        
+
         win.play();
         fill(255);
         textBox = "You defeated a "+creatureType + "! You gain "+goldValue+ " gold! You gain "+expValue + " EXP!";
@@ -146,7 +146,7 @@ inBattle = false;
     }
   }
   void item() {
-    if (monsterDefeated == false && battleOver == false) {
+    if (monsterDefeated == false && battleOver == false&& stopBattle == false && battlePause == false) {
       if (potionCount <= 0) {
         textBox = "You do not have any potions";
       } else {
@@ -155,7 +155,7 @@ inBattle = false;
     }
   }
   void run() {
-    if (monsterDefeated == false && battleOver == false) {
+    if (monsterDefeated == false && battleOver == false&& stopBattle == false && battlePause == false) {
       runValue = random(1, 100);
       runChance = 50+agi-runBlock;
       if (runValue < runChance) {
@@ -167,7 +167,7 @@ inBattle = false;
     }
   }
   void monsterTurn() {
-    tempDamageValue = damageValue + int(random(0.00001, 2.99999999999999999)) - defense;
+    tempDamageValue = damageValue + int(random(0.00001, 2.99999999999999999)) - totalDefense;
     if (tempDamageValue <= 1) {
       tempDamageValue = 1;
     }
