@@ -32,6 +32,7 @@ class Shopkeeper {
     image(weapon, 400, 138, 150, 100);
     image(armor, 450, 180, 120, 120);
     image(potion, 350, 140, 60, 60);
+    
     if (flippersEquipped == false && switchPressed == true) {
       image(flippers, 200, 136);
       flippersVisible = true;
@@ -72,10 +73,7 @@ class Shopkeeper {
       pressed.play();
       return;
     }
-    if (mouseX >= 200 && mouseX <= 280 && mouseY >= 138 && mouseY <= 194 && flippersVisible == true) {
-      toggleItem("Flippers", 250);
-      pressed.play();
-    }
+    
     // Item selection clicks
     if (mouseX >= 350 && mouseX <= 410 && mouseY >= 140 && mouseY <= 200) {
       toggleItem("Potion", potionPrice);
@@ -85,6 +83,9 @@ class Shopkeeper {
       pressed.play();
     } else if (mouseX >= 450 && mouseX <= 570 && mouseY >= 210 && mouseY <= 300) {
       toggleItem("Armor", armorPrice);
+      pressed.play();
+    } else if (mouseX >= 200 && mouseX <= 280 && mouseY >= 138 && mouseY <= 194 && flippersVisible == true) {
+      toggleItem("Flippers", 250);
       pressed.play();
     }
   }
@@ -122,7 +123,9 @@ class Shopkeeper {
           itemPrice = price;
           showBuyButton = true;
         } else {
-         showBuyButton = false;
+      showBuyButton = false;
+      selectedItem = "";
+      itemPrice = 0;
         }
       } else {
         selectedItem = item;
