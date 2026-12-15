@@ -32,10 +32,10 @@ class Shopkeeper {
     image(weapon, 400, 138, 150, 100);
     image(armor, 450, 180, 120, 120);
     image(potion, 350, 140, 60, 60);
-    if(flippersEquipped == false && switchPressed == true) {
-      image(flippers, 250, 180);
+    if (flippersEquipped == false && switchPressed == true) {
+      image(flippers, 200, 136);
       flippersVisible = true;
-}
+    }
     drawBubble();
 
     if (showBuyButton) {
@@ -53,9 +53,15 @@ class Shopkeeper {
     textAlign(LEFT, TOP);
 
     if (showBuyButton) {
+      if (selectedItem == "Flippers") {
+      if (elementalsKilled <= 5) {
+          text("Kill 5 elementals and I will sell", 488, 271, 144, 38);
+        } else {text(selectedItem + ": " + itemPrice + " gold", 488, 273, 144, 35);}
+      } else {
       text(selectedItem + ": " + itemPrice + " gold", 488, 273, 144, 35);
+      }
     } else {
-      text("Buy weapon, armor or potion.", 488, 271, 144, 38);
+      text("Choose any one you like.", 488, 271, 144, 38);
     }
   }
 
@@ -63,21 +69,28 @@ class Shopkeeper {
     // Check if the Buy button was clicked
     if (showBuyButton && mouseX >= width*1/3 && mouseX <= width*1/3 + 120 && mouseY >= 400 && mouseY <= 450) {
       buyItem();
+      pressed.play();
       return;
+    }
+    if (mouseX >= 200 && mouseX <= 280 && mouseY >= 138 && mouseY <= 194 && flippersVisible == true) {
+      toggleItem("Flippers", 250);
+      pressed.play();
     }
     // Item selection clicks
     if (mouseX >= 350 && mouseX <= 410 && mouseY >= 140 && mouseY <= 200) {
       toggleItem("Potion", potionPrice);
+      pressed.play();
     } else if (mouseX >= 410 && mouseX <= 550 && mouseY >= 138 && mouseY <= 210) {
       toggleItem("Weapon", weaponPrice);
+      pressed.play();
     } else if (mouseX >= 450 && mouseX <= 570 && mouseY >= 210 && mouseY <= 300) {
       toggleItem("Armor", armorPrice);
-    } 
+      pressed.play();
+    }
   }
   void buyItem() {
     if (goldCount >= itemPrice) {
       goldCount -= itemPrice; // Decrease gold by price
-
       if (selectedItem.equals("Potion")) {
         potionCount++;
         potionPrice = int(potionPrice * 1.05);
@@ -87,6 +100,9 @@ class Shopkeeper {
       } else if (selectedItem.equals("Armor")) {
         armorUpdate = true;
         armorPrice = int(armorPrice * 1.15);
+      } else if (selectedItem.equals("Flippers")) {
+        flippersEquipped = true;
+        flippersVisible = false;
       }
       // Hide buy button after purchase
       showBuyButton = false;
@@ -100,9 +116,19 @@ class Shopkeeper {
       selectedItem = "";
       itemPrice = 0;
     } else {
-      selectedItem = item;
-      itemPrice = price;
-      showBuyButton = true;
+      if (selectedItem == "Flippers") {
+        if (elementalsKilled >= 5) {
+          selectedItem = item;
+          itemPrice = price;
+          showBuyButton = true;
+        } else {
+         showBuyButton = false;
+        }
+      } else {
+        selectedItem = item;
+        itemPrice = price;
+        showBuyButton = true;
+      }
     }
   }
 }
