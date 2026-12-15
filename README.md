@@ -25,6 +25,7 @@ Use the mouse to select buttons
 WASD to move                                                                                                                         
 press Q next to the shopkeeper to buy items                                                                                          
 Press F to show full stat screen.                                                                                                    
+Press L to save your file.
 ## Our Documentation
 
 Mock Up:
