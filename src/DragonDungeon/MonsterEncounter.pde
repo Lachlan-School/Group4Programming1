@@ -2,7 +2,7 @@
 
 class MonsterEncounter {
   String creatureType, textBox;
-  int health, expValue, goldValue, damageValue, tempDamageValue;
+  
   float creatureIndex;
   PImage  creatureImage, Background;
   boolean haveRecievedRewards;
