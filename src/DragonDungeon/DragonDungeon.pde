@@ -2,10 +2,11 @@ import processing.sound.*;
 SoundFile hurt, win, lose, pressed, background;
 float x, y, runValue, runChance, runBlock;
 String weapon, armor;
-int tileX, tileY, currentTile, str, agi, con, hp, hpMax, damage, totalDamage, defense, totalDefense, tileCheck, onTile, rightTile, leftTile, upTile, downTile, potionCount, goldCount, holdRandom, damageModifier, damageDealt, currentWeapon, currentArmor, elementalsKilled;
-boolean up, down, left, right, inBattle, decideMonster, mouseOverATK, mouseOverITEM, mouseOverRUN, mouseOverSTART, showShop, amDead, monsterDefeated, weaponUpdate, armorUpdate, levelUpdate, battleOver, buttonPressed, showStatScreen, mouseOverLOAD, battlePause, stopBattle, flippersEquipped, onSwitch, switchDown, switchPressed, overSave;
+int tileX, tileY, currentTile, str, agi, con, hp, hpMax, damage, totalDamage, defense, totalDefense, tileCheck, onTile, rightTile, leftTile, upTile, downTile, potionCount, goldCount, holdRandom, damageModifier, damageDealt, currentWeapon, currentArmor, elementalsKilled, health, expValue, goldValue, damageValue, tempDamageValue;
+boolean up, down, left, right, inBattle, decideMonster, mouseOverATK, mouseOverITEM, mouseOverRUN, mouseOverSTART, showShop, amDead, monsterDefeated, weaponUpdate, armorUpdate, levelUpdate, battleOver, buttonPressed, mouseOverLOAD, battlePause, stopBattle, flippersEquipped, onSwitch, switchDown, switchPressed, overSave;
 PImage attackButton, itemButton, runButton, startButton, shopkeeperSpriteOverworld, screenFire, loadButton, saveButton;
 char currentScreen = 'i';
+char showStatScreen = 'a';
 int screenShift = 0;
 PFont Title, normal;
 int currentXP = 0;
@@ -362,11 +363,20 @@ void keyPressed() {
     if (key == 'a' || key == 'A') left = true;
     if (key == 'd' || key == 'D') right = true;
     if (key == 'f' || key == 'F') {
-      if (currentScreen == 'c' || currentScreen == 'f') {
-        showStatScreen = !showStatScreen;
+    
+        if (showStatScreen == 'a'&& currentScreen == 'c' || currentScreen == 'f') {
+        showStatScreen = 'f';     
         currentScreen = 'f';
-      }
+        } else if (showStatScreen == 'a' && currentScreen != 'c' && currentScreen != 'f') {
+        showStatScreen = 'n';
+        } else if(showStatScreen == 'f' && currentScreen == 'c' || currentScreen == 'f') {
+          showStatScreen = 'n';
+        } else {
+        showStatScreen = 'a';
+        }
     }
+  }
+
     if (key == 'l') {
       if (currentScreen == 'd') {
         currentScreen = 'c';
@@ -378,4 +388,3 @@ void keyPressed() {
       showShop = !showShop;
     }
   }
-}
