@@ -69,11 +69,11 @@ class MonsterEncounter {
       } else if (tiles[onTile].biome == 'w') {
         if (creatureIndex <= 10) {
           creatureType = "Naiad";
-          health = 500;
+          health = 1000;
           expValue = 500;
           runBlock =  100;
           goldValue = 100;
-          damageValue = 38;
+          damageValue = 100;
           decideMonster = false;
         } else if (creatureIndex <= 40) {
           creatureType = "SeaSerpent";
