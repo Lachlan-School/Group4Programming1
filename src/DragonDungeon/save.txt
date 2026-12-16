@@ -16,3 +16,4 @@ leatherTunic
 false
 2
 5
+false
