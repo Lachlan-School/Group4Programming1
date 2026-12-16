@@ -35,11 +35,11 @@ class MonsterEncounter {
       } else if (tiles[onTile].biome == 'f') {
         if (creatureIndex <= 20) {
           creatureType = "WaterElemental";
-          health = 300;
-          expValue = 300;
+          health = 250;
+          expValue = 200;
           runBlock =  60;
           goldValue = 60;
-          damageValue = 27;
+          damageValue = 29;
           decideMonster = false;
         } else if (creatureIndex <= 40) {
           creatureType = "MysteriousFae";
@@ -47,7 +47,7 @@ class MonsterEncounter {
           expValue = 200;
           runBlock =  50;
           goldValue = 50;
-          damageValue = 22;
+          damageValue = 24;
           decideMonster = false;
         } else if (creatureIndex <= 70) {
           creatureType = "DemonicSprite";
@@ -55,7 +55,7 @@ class MonsterEncounter {
           expValue = 150;
           runBlock =  40;
           goldValue = 30;
-          damageValue = 17;
+          damageValue = 20;
           decideMonster = false;
         } else {
           creatureType = "Gryphon";
@@ -73,23 +73,23 @@ class MonsterEncounter {
           expValue = 500;
           runBlock =  100;
           goldValue = 100;
-          damageValue = 100;
+          damageValue = 150;
           decideMonster = false;
         } else if (creatureIndex <= 40) {
           creatureType = "SeaSerpent";
-          health = 350;
+          health = 750;
           expValue = 350;
           runBlock =  70;
           goldValue = 70;
-          damageValue = 32;
+          damageValue = 100;
           decideMonster = false;
         } else {
           creatureType = "WaterElemental";
-          health = 300;
+          health = 500;
           expValue = 300;
           runBlock =  60;
           goldValue = 60;
-          damageValue = 27;
+          damageValue = 50;
           decideMonster = false;
         }
       }
