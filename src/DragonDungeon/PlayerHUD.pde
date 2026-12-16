@@ -5,7 +5,7 @@ class PlayerHUD {
     float boxX = width - boxW - 16; // 15px margin from the right edge
 
 
-    if (showStatScreen == false) {
+    if (showStatScreen == 'a' ) {
       fill(0, 0, 0, 200);
       stroke(255);
       strokeWeight(2);
@@ -20,8 +20,10 @@ class PlayerHUD {
       text("Armor: " + armor + " (DEF: " + defense + ")", boxX + 13, 94);
       text("Level: " + currentLevel, boxX + 13, 117);
       text("Exp: " + currentXP + " Next Level At: " + nextLevelXP, boxX + 13, 140);
-      text("Press F for full stats", boxX + 13, 163);
-    } else {
+      if(inBattle == true) {
+      text("Enemy Health: " + health, boxX + 13, 163);
+      }
+    } else if (showStatScreen == 'f'){
       fill(0, 0, 0, 200);
       stroke(255);
       strokeWeight(2);
@@ -43,6 +45,8 @@ class PlayerHUD {
       text("Constitution: " + con, 333, 320);
       text("Damage w/ Weapon: " + totalDamage, 333, 352);
       text("Defense w/ Armor: " + totalDefense, 333, 384);
+    } else if (showStatScreen == 'n') {
+    
     }
   }
 }
