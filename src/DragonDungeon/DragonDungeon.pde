@@ -41,6 +41,8 @@ void setup() {
   win = new SoundFile(this, "YouWin.wav");
   pressed = new SoundFile(this, "PressButton.wav");
   background = new SoundFile(this, "River.mp3");
+  background.play();
+  background.loop(); 
   shopkeeperSpriteOverworld = loadImage("shopkeeperSpriteOverworld.png");
   //Setup the classes from other tabs, with a for loop to make all 736 of the tiles.
   Player = new Character();
@@ -128,13 +130,7 @@ void draw() {
   } else {
     drawOverworld();
   }
-if (background.isPlaying == true) {
-} else if (currentScreen != 'b' || currentScreen != 'i') {
-  background.play();
-  background.loop(); 
-} else {
-background.pause();
-}
+
   decideScreen();
   if (currentScreen == 'c') {
     characterMove();
@@ -205,7 +201,7 @@ void updateStatistics() {
   Player.statUpdate();
 }
 void overworldShift() {
- Updater(screenShift);
+ Updater.changeTiles(screenShift);
 }
 void decideScreen() {
   if (currentScreen == 'd') {
@@ -316,7 +312,7 @@ void mouseReleased() {
   } else if (currentScreen == 's') {
     shopkeeper.checkClick();
   } else if (overSave == true && currentScreen == 'd') {
-    String[] save = {"" + hpMax, ""+ str, ""+agi, ""+con, ""+damage, ""+defense, weapon, armor, ""+currentXP, ""+currentLevel, "" + nextLevelXP, ""+goldCount, ""+elementalsKilled, ""+currentWeapon, ""+currentArmor, ""+switchPressed, ""+totalDefense, ""+totalDamage};
+    String[] save = {"" + hpMax, ""+ str, ""+agi, ""+con, ""+damage, ""+defense, weapon, armor, ""+currentXP, ""+currentLevel, "" + nextLevelXP, ""+goldCount, ""+elementalsKilled, ""+currentWeapon, ""+currentArmor, ""+switchPressed, ""+totalDefense, ""+totalDamage, ""+flippersEquipped};
     saveStrings("save.txt", save);
     print("game saved");
     pressed.play();
@@ -353,11 +349,10 @@ void loadFiles() {
   elementalsKilled = int(load[12]);
   currentWeapon = int(load[13]);
   currentArmor = int(load[14]);
-  if (load[15] == "true") {
-    switchDown = true;    
-  }
+  switchDown = boolean(load[15]);
   totalDefense = int(load[16]);
   totalDamage = int(load[17]);
+  flippersEquipped = boolean(load[18]);
   print(" Load Successful ");
 }
 void keyPressed() {
