@@ -98,8 +98,8 @@ class Character {
       nextLevelXP = int((nextLevelXP + 100) * 1.2) + 15;
       levelUpdate = false;
     }
-    totalDamage = damage + (currentWeapon * 5);
-    totalDefense = defense + (currentArmor * 5);
+    totalDamage = damage + (currentWeapon * 4);
+    totalDefense = defense + (currentArmor * 2);
   }
   void tileOn() {
     tempIntX = x/32;
