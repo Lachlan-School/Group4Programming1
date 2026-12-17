@@ -55,8 +55,8 @@ class Shopkeeper {
 
     if (showBuyButton) {
       if (selectedItem == "Flippers") {
-      if (elementalsKilled <= 5) {
-          text("Kill 5 elementals and I will sell", 488, 271, 144, 38);
+      if (elementalsKilled < 5) {
+          text("Kill " + (5-elementalsKilled)+ " more elementals and I will sell", 488, 271, 144, 38);
         } else {text(selectedItem + ": " + itemPrice + " gold", 488, 273, 144, 35);}
       } else {
       text(selectedItem + ": " + itemPrice + " gold", 488, 273, 144, 35);
@@ -118,7 +118,7 @@ class Shopkeeper {
       itemPrice = 0;
     } else {
       if (selectedItem == "Flippers") {
-        if (elementalsKilled >= 5) {
+        if (elementalsKilled <= 5) {
           selectedItem = item;
           itemPrice = price;
           showBuyButton = true;
