@@ -117,12 +117,12 @@ class MonsterEncounter {
     text(textBox, 65, 430);
   }
   void attack() {
-    if (monsterDefeated == false && battleOver == false && stopBattle == false && battlePause == false) {
+    if (monsterDefeated == false && battleOver == false && stopBattle == false && battlePause == false && amDead == false && hp >0) {
       damageModifier = int(random(1, 2.9999999));
       health-=totalDamage + damageModifier;
       damageDealt = totalDamage + damageModifier;
       textBox = "You dealt " + damageDealt + " damage to the " +creatureType + "!";
-      if (health <= 0 && haveRecievedRewards == false) {
+      if (health <= 0 && haveRecievedRewards == false ) {
         battleOver = true;
         if (creatureType == "WaterElemental") {
           elementalsKilled = elementalsKilled + 1;
