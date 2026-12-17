@@ -42,8 +42,8 @@ void setup() {
   win = new SoundFile(this, "YouWin.wav");
   pressed = new SoundFile(this, "PressButton.wav");
   background = new SoundFile(this, "River.mp3");
-  //background.play();
- // background.loop(); 
+  background.play();
+  background.loop(); 
   shopkeeperSpriteOverworld = loadImage("shopkeeperSpriteOverworld.png");
   //Setup the classes from other tabs, with a for loop to make all 736 of the tiles.
   Player = new Character();
