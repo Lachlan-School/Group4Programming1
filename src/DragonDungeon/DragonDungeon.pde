@@ -42,8 +42,8 @@ void setup() {
   win = new SoundFile(this, "YouWin.wav");
   pressed = new SoundFile(this, "PressButton.wav");
   background = new SoundFile(this, "River.mp3");
-  background.play();
-  background.loop(); 
+  //background.play();
+ // background.loop(); 
   shopkeeperSpriteOverworld = loadImage("shopkeeperSpriteOverworld.png");
   //Setup the classes from other tabs, with a for loop to make all 736 of the tiles.
   Player = new Character();
@@ -162,12 +162,12 @@ void tileCheck () {
     tiles[377].tileForm =21;
     tileBiome[377] = 21;
     tiles[377].isPassable = true;
-    tiles[377].biome = 'n';
+    tiles[377].biome = 'g';
     tiles[377].tileImage=loadImage("BeachCenter.png");
     tiles[378].tileForm =21;
     tileBiome[378] = 21;
     tiles[378].isPassable = true;
-    tiles[377].biome = 'n';
+    tiles[377].biome = 'g';
     tiles[378].tileImage=loadImage("BeachCenter.png");
     tiles[345].tileForm = 25;
     tileBiome[345] = 25;
