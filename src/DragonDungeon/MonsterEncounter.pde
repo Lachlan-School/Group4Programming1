@@ -155,7 +155,7 @@ class MonsterEncounter {
     }
   }
   void run() {
-    if (monsterDefeated == false && battleOver == false&& stopBattle == false && battlePause == false) {
+    if (monsterDefeated == false && battleOver == false&& stopBattle == false && battlePause == false&& hp >0) {
       runValue = random(1, 100);
       runChance = 50+agi-runBlock;
       if (runValue < runChance) {
