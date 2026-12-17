@@ -95,7 +95,7 @@ class Character {
       con = con + 1;
       damage = str;
       defense = int(con/2);
-      nextLevelXP = int(nextLevelXP * 1.1) + nextLevelXP + 15;
+      nextLevelXP = int((nextLevelXP + 100) * 1.2) + 15;
       levelUpdate = false;
     }
     totalDamage = damage + (currentWeapon * 5);
