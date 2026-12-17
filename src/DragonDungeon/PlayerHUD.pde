@@ -1,7 +1,7 @@
 //James Jia & Lachlan Wayment
 class PlayerHUD {
   void display() {
-    float boxW = 250;
+    float boxW = 300;
     float boxX = width - boxW - 16; // 15px margin from the right edge
 
 
