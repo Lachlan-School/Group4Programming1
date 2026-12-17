@@ -120,7 +120,7 @@ void setup() {
 void draw() {
   background(#34CE3D);
   presser.buttonChange();
-  if (amDead == true) {
+  if (amDead == true && currentScreen == 'i') {
     currentScreen = 'i';
     amDead = false;
     rebirth();
@@ -313,7 +313,7 @@ void mouseReleased() {
   } else if (currentScreen == 's') {
     shopkeeper.checkClick();
   } else if (overSave == true && currentScreen == 'd') {
-    String[] save = {"" + hpMax, ""+ str, ""+agi, ""+con, ""+damage, ""+defense, weapon, armor, ""+currentXP, ""+currentLevel, "" + nextLevelXP, ""+goldCount, ""+elementalsKilled, ""+currentWeapon, ""+currentArmor, ""+switchPressed, ""+totalDefense, ""+totalDamage, ""+flippersEquipped};
+    String[] save = {"" + hpMax, ""+ str, ""+agi, ""+con, ""+damage, ""+defense, weapon, armor, ""+currentXP, ""+currentLevel, "" + nextLevelXP, ""+goldCount, ""+elementalsKilled, ""+currentWeapon, ""+currentArmor, ""+switchPressed, ""+totalDefense, ""+totalDamage, ""+flippersEquipped, "" + shopkeeper.weaponPrice, ""+shopkeeper.armorPrice, ""+shopkeeper.potionPrice};
     saveStrings("save.txt", save);
     print("game saved");
     pressed.play();
@@ -354,6 +354,10 @@ void loadFiles() {
   totalDefense = int(load[16]);
   totalDamage = int(load[17]);
   flippersEquipped = boolean(load[18]);
+  shopkeeper.weaponPrice = int(load[19]);
+  shopkeeper.armorPrice = int(load[20]);
+  shopkeeper.potionPrice = int(load[21]);
+
   print(" Load Successful ");
 }
 void keyPressed() {
