@@ -151,6 +151,7 @@ class MonsterEncounter {
         textBox = "You do not have any potions";
       } else {
         textBox = "You have" + potionCount + "potions. Use a potion?";
+        readyPot = true;
       }
     }
   }
