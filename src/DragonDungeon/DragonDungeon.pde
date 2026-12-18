@@ -327,11 +327,13 @@ hp+=int(random(80, 100));
 potionCount-=1;
 if(hp>hpMax) {
 hp=hpMax;
+monster.readypot = false;
+monster.monsterTurn();
 }
 }
 else if (mouseOverITEM == true) {
 monster.item();
-//pressed.play();
+pressed.play();
 }
 }
 }
