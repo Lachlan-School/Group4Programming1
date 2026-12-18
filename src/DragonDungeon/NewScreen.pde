@@ -82,12 +82,12 @@ tileShift = 0;
         tiles[i].biome = 'n';
         tiles[i].tileImage=loadImage("OutOfBounds.png");
         tileBiome[i] = 22;
-        } else {
-           tiles[i].tileForm = 22;
+        } else  if (i == 133){
+           tiles[i].tileForm = 33;
         tiles[i].isPassable = false;
         tiles[i].biome = 'n';
-        tiles[i].tileImage=loadImage("OutOfBounds.png");
-        tileBiome[i] = 22;
+        tiles[i].tileImage=loadImage("WallNW.png");
+        tileBiome[i] = 33;
           }
       }
     }
