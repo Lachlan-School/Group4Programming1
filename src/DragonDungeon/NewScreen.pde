@@ -7,7 +7,7 @@ tileShift = 0;
 }
   void changeTiles(int tileShift) {
     for (int i = 0; i<tiles.length; i++) {
-      if (tileShift == 0) {
+      
         tileX = i;
         for (int j = 0; j< tileX; j++) {
           if (tileX >=32) {
@@ -19,6 +19,7 @@ tileShift = 0;
         tileY = int(tileY);
         tileY *= 32;
         tileCheck = i-tileY;
+        if (tileShift == 0) {
         if (i == 673) {
           tiles[i].tileForm = 19;
           tiles[i].isPassable = true;
@@ -75,11 +76,19 @@ tileShift = 0;
           tileBiome[i] = 0;
         }
       } else if (tileShift == 1) {
+          if(tileCheck <= 4 && tileCheck >= 26 && tileY <= 128 && tileY >= 608) {
         tiles[i].tileForm = 22;
         tiles[i].isPassable = false;
         tiles[i].biome = 'n';
         tiles[i].tileImage=loadImage("OutOfBounds.png");
         tileBiome[i] = 22;
+        } else {
+           tiles[i].tileForm = 22;
+        tiles[i].isPassable = false;
+        tiles[i].biome = 'n';
+        tiles[i].tileImage=loadImage("OutOfBounds.png");
+        tileBiome[i] = 22;
+          }
       }
     }
   }
