@@ -304,33 +304,37 @@ void saveGame () {
   mouseOverSave(mouseX, mouseY);
 }
 void mouseReleased() {
-  if (currentScreen == 'i' && mouseOverSTART == true) {
-    currentScreen = 'c';
-    pressed.play();
-  } else if (currentScreen == 'i' && mouseOverLOAD == true) {
-    loadFiles();
-    pressed.play();
-  } else if (currentScreen == 's') {
-    shopkeeper.checkClick();
-  } else if (overSave == true && currentScreen == 'd') {
-    String[] save = {"" + hpMax, ""+ str, ""+agi, ""+con, ""+damage, ""+defense, weapon, armor, ""+currentXP, ""+currentLevel, "" + nextLevelXP, ""+goldCount, ""+elementalsKilled, ""+currentWeapon, ""+currentArmor, ""+switchPressed, ""+totalDefense, ""+totalDamage, ""+flippersEquipped, "" + shopkeeper.weaponPrice, ""+shopkeeper.armorPrice, ""+shopkeeper.potionPrice};
-    saveStrings("save.txt", save);
-    print("game saved");
-    pressed.play();
-  } else if (currentScreen == 'b') {
-    if (battleOver == false || battlePause == false) {
-      if (mouseOverATK == true) {
-        monster.attack();
-        pressed.play();
-      } else if (mouseOverITEM == true) {
-        monster.item();
-        pressed.play();
-      } else if (mouseOverRUN == true) {
-        monster.run();
-        pressed.play();
-      }
-    }
-  }
+if (currentScreen == 'i' && mouseOverSTART == true) {
+currentScreen = 'c';
+ pressed.play();
+} else if (currentScreen == 'i' && mouseOverLOAD == true) {
+loadFiles();
+pressed.play();
+} else if (currentScreen == 's') {
+shopkeeper.checkClick();
+} else if (overSave == true && currentScreen == 'd') {
+String[] save = {"" + hpMax, ""+ str, ""+agi, ""+con, ""+damage, ""+defense, weapon, armor, ""+currentXP, ""+currentLevel, "" + nextLevelXP, ""+goldCount, ""+elementalsKilled, ""+currentWeapon, ""+currentArmor, ""+switchPressed, ""+totalDefense, ""+totalDamage, ""+flippersEquipped, "" + shopkeeper.weaponPrice, ""+shopkeeper.armorPrice, ""+shopkeeper.potionPrice};
+saveStrings("save.txt", save);
+print("game saved");
+ pressed.play();
+} else if (currentScreen == 'b') {
+if (battleOver == false || battlePause == false) {
+if (mouseOverATK == true) {
+monster.attack();
+ pressed.play();
+}else if(mouseOverITEM==true && monster.readypot==true) {
+hp+=int(random(80, 100));
+potionCount-=1;
+if(hp>hpMax) {
+hp=hpMax;
+}
+}
+else if (mouseOverITEM == true) {
+monster.item();
+//pressed.play();
+}
+}
+}
 }
 void loadFiles() {
   String[] load = loadStrings("save.txt");
