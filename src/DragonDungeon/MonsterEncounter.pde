@@ -5,7 +5,7 @@ class MonsterEncounter {
   
   float creatureIndex;
   PImage  creatureImage, Background;
-  boolean haveRecievedRewards;
+  boolean haveRecievedRewards, readyPot;
   MonsterEncounter() {
     Background = loadImage("Background.png");
   }
